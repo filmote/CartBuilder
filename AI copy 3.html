@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Arduboy FX — Smart Organizer (Wrapper)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --brand:#25AAE2;
+      --panel:#16181c;
+      --panel2:#1d2127;
+      --text:#e8eaed;
+      --muted:#aab2bd;
+      --accent:#3ba6ff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#0d1117;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu}
+    iframe{display:none;width:100vw;height:100vh;border:none}
+
+    /* Control panel */
+    .panel{
+      position:fixed;top:16px;left:16px;z-index:10000;width:360px;
+      background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border:1px solid #2a2f37;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);
+      user-select:none;
+    }
+    .panel-header{
+      padding:10px 12px;display:flex;align-items:center;justify-content:space-between;
+      border-bottom:1px solid #2a2f37;background:#0f141b;border-radius:14px 14px 0 0;
+      cursor:grab;
+    }
+    .panel-header:active{cursor:grabbing}
+    .title{font-weight:700;font-size:14px;letter-spacing:.3px}
+    .panel-body{padding:12px}
+    .row{margin:8px 0}
+    .hint{color:var(--muted);font-size:12px}
+    select,button,input[type=range]{width:100%;border:none;border-radius:10px;background:#1f2630;color:var(--text);padding:10px 12px;font-size:14px;outline:none}
+    button{background:var(--brand);font-weight:700;letter-spacing:.2px;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .grid{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:240px;overflow:auto}
+    .check{display:flex;gap:8px;align-items:center;padding:6px 8px;font-size:13px}
+    .check input{accent-color:var(--accent);transform:scale(1.05)}
+    .overlay{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9000}
+    .spinner{width:42px;height:42px;border:4px solid #778;border-top-color:var(--brand);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .status{font-size:12px;color:var(--muted);margin-top:6px}
+    .small{font-size:12px;color:var(--muted)}
+    .note{font-size:12px;color:var(--muted);margin-top:6px}
+    pre.debug{background:#111;color:#9f9;padding:8px;border-radius:6px;max-height:200px;overflow:auto}
+  </style>
+</head>
+<body>
+
+<!-- Control Panel -->
+<div class="panel" id="controlPanel">
+  <div class="panel-header" id="panelHandle">
+    <div class="title">Smart Organizer</div>
+    <div class="small" id="status">Waiting…</div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="hint">Styles — choose as many as you like</div>
+      <div class="grid" id="styleChecks"></div>
+    </div>
+
+    <div class="row">
+      <div class="hint">Match strength (higher = stricter match)</div>
+      <input type="range" id="strengthSlider" min="1" max="100" value="65">
+      <div class="small" id="strengthLabel">65% (≥2 keyword hits)</div>
+    </div>
+
+    <div class="row">
+      <button id="organizeBtn" disabled>Organize</button>
+      <div class="note">Unmatched games are moved to the Unsorted column (second column).</div>
+    </div>
+
+    <div class="row">
+      <div class="note">If something fails, open the browser console (Ctrl+Shift+K in Firefox) and paste any errors here.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <div style="margin-top:10px">Loading Cart Builder…</div>
+</div>
+
+<!-- Cart Site -->
+<iframe id="cartIframe"></iframe>
+
+<script>
+(() => {
+  /***** Styles & keywords *****/
+  const STYLES = [
+    "Action","Arcade","Adventure","Platformer","Shooter","Racing","RPG","Strategy","Puzzle","Sports",
+    "Roguelike","Stealth","Horror","Rhythm","Fighting","Space","Retro","Casual","Logic","Sim","Survival"
+  ];
+
+  const KEYWORDS = {
+    Action:["fight","battle","combat","hero","ninja","brawl","slash"],
+    Arcade:["arcade","pong","coin","retro","pinball","cabinet","highscore"],
+    Adventure:["quest","adventure","explore","island","treasure","temple"],
+    Platformer:["jump","platform","run","bounce","ladder","spike"],
+    Shooter:["shoot","gun","laser","bullet","blaster","missile","rifle"],
+    Racing:["race","car","kart","speed","track","drift","lap"],
+    RPG:["rpg","dungeon","magic","dragon","quest","sword","mana"],
+    Strategy:["chess","tactics","tower","defend","conquer","empire"],
+    Puzzle:["puzzle","logic","match","block","maze","tile","slide"],
+    Sports:["soccer","football","basketball","tennis","golf","sport"],
+    Roguelike:["rogue","permadeath","procedural","dungeon","random"],
+    Stealth:["stealth","sneak","shadow","hide","silent","spy"],
+    Horror:["horror","ghost","zombie","spooky","haunt","fear"],
+    Rhythm:["rhythm","beat","music","tempo","tap"],
+    Fighting:["fight","combo","punch","kick","arena"],
+    Space:["space","galaxy","alien","asteroid","orbit"],
+    Retro:["retro","8bit","pixel","classic","vintage"],
+    Casual:["casual","easy","idle","relax","simple"],
+    Logic:["logic","riddle","deduce","brain","math"],
+    Sim:["sim","tycoon","manage","city","life","farm"],
+    Survival:["survival","craft","hunger","shelter","thirst"]
+  };
+
+  /***** UI refs *****/
+  const overlay = document.getElementById('overlay');
+  const iframe = document.getElementById('cartIframe');
+  const statusEl = document.getElementById('status');
+  const organizeBtn = document.getElementById('organizeBtn');
+
+  function setStatus(msg){ statusEl.textContent = msg; }
+  function sliderToMinHits(v){ if(v<=40) return 1; if(v<=75) return 2; return 3; }
+  function liIdForIndex(i){ return 'li' + (i + 1); } // items[0] -> li1
+
+  /***** Fill style UI *****/
+  function fillStyles(){
+    const grid = document.getElementById('styleChecks');
+    grid.innerHTML = '';
+    const defaults = new Set(["Action","Puzzle","Arcade","Platformer","Shooter","RPG","Strategy"]);
+    STYLES.forEach(s=>{
+      const id = 'style_'+s;
+      const wrap = document.createElement('label');
+      wrap.className = 'check';
+      wrap.innerHTML = `<input type="checkbox" id="${id}" value="${s}" ${defaults.has(s)?'checked':''}><span>${s}</span>`;
+      grid.appendChild(wrap);
+    });
+  }
+
+  /***** Load cart builder (iframe) *****/
+  iframe.onload = () => {
+    overlay.style.display = 'none';
+    iframe.style.display = 'block';
+    setStatus('Ready');
+    try { organizeBtn.disabled = false; } catch(e){}
+  };
+  iframe.src = 'https://www.bloggingadeadhorse.com/cart/CartBuilder.html';
+
+  /***** Draggable panel *****/
+  (function draggable(){
+    const panel=document.getElementById('controlPanel');
+    const handle=document.getElementById('panelHandle');
+    let startX=0,startY=0,baseX=0,baseY=0,moving=false,raf=0;
+    function clamp(val,min,max){ return Math.max(min,Math.min(max,val)); }
+    handle.addEventListener('pointerdown',e=>{
+      if(e.button!==0) return;
+      moving=true;
+      startX=e.clientX; startY=e.clientY;
+      const r=panel.getBoundingClientRect(); baseX=r.left; baseY=r.top;
+      handle.style.cursor='grabbing';
+      document.body.style.userSelect='none';
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove',e=>{
+      if(!moving) return;
+      const dx=e.clientX-startX, dy=e.clientY-startY;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(()=>{
+        const vw=window.innerWidth, vh=window.innerHeight;
+        const r=panel.getBoundingClientRect(), w=r.width, h=r.height;
+        const nx = clamp(baseX + dx, 8, vw - w - 8);
+        const ny = clamp(baseY + dy, 8, vh - h - 8);
+        panel.style.left = nx + 'px';
+        panel.style.top = ny + 'px';
+      });
+    });
+    window.addEventListener('pointerup',()=>{
+      moving=false; handle.style.cursor='grab'; document.body.style.userSelect='';
+    });
+  })();
+
+  /***** Helper: find next available category numeric id (col#) *****/
+  function nextCategoryId(win){
+    try{
+      const used = new Set();
+      const uls = win.document.querySelectorAll('ul.sortableColumn');
+      uls.forEach(ul=>{
+        if(!ul.id) return;
+        const m = ul.id.match(/^col(\d+)$/);
+        if(m) used.add(Number(m[1]));
+      });
+      // find smallest positive integer not used (start at 1)
+      for(let i=1;i<1000;i++) if(!used.has(i)) return i;
+      return used.size + 1;
+    }catch(e){
+      return Math.floor(Math.random()*1000)+100;
+    }
+  }
+
+  /***** Clear existing categories safely:
+        - move all li nodes into dvUnused (so we don't lose them)
+        - remove generated thumbnails from #dvCategories but preserve #btnCreateCategory button
+        - delete header/body cells beyond the first two
+        - reset win.cats
+  *****/
+  function clearExisting(win){
+    try {
+      // Move all li into dvUnused first
+      const $ = win.$;
+      if($){
+        const $dv = $('#dvUnused');
+        if($dv.length === 0){
+          // fallback: find the 2nd column's ul
+          const alt = win.document.querySelector('td:nth-child(2) ul.sortableColumn');
+          if(alt) { $(alt).appendTo($(alt).parent()); } // no-op just to ensure existence
+        }
+        // Move children from all sortableColumn except dvUnused into dvUnused
+        $('ul.sortableColumn').not('#dvUnused').each(function(){
+          $(this).children('li').appendTo($('#dvUnused'));
+        });
+        // Remove left thumbnails that are not the 'Create Category' button
+        $('#dvCategories').children().not('#btnCreateCategory').remove();
+      } else {
+        // If jQuery is not available in iframe, try DOM-only:
+        const dvUnused = win.document.getElementById('dvUnused');
+        if(dvUnused){
+          const all = win.document.querySelectorAll('ul.sortableColumn');
+          all.forEach(ul=>{
+            if(ul.id === 'dvUnused') return;
+            while(ul.firstChild) dvUnused.appendChild(ul.firstChild);
+          });
+        }
+        // remove thumbnails but keep button
+        const dvCats = win.document.getElementById('dvCategories');
+        if(dvCats){
+          Array.from(dvCats.children).forEach(ch=>{
+            if(ch.id === 'btnCreateCategory') return;
+            dvCats.removeChild(ch);
+          });
+        }
+      }
+
+      // Delete header/body category cells beyond the base two
+      const table = win.document.getElementById('tab');
+      if(table && table.tHead && table.tBodies && table.tBodies[0]){
+        const headerRow = table.tHead.rows[0];
+        const bodyRow = table.tBodies[0].rows[0];
+        while(headerRow.cells.length > 2) headerRow.deleteCell(2);
+        while(bodyRow.cells.length > 2) bodyRow.deleteCell(2);
+      }
+
+      // Reset cats array & ensure sortable connectivity
+      try{ win.cats.length = 0; }catch(e){}
+      try{ win.$ && win.$('.sortableColumn').sortable({connectWith:'.sortableColumn'}); }catch(e){}
+    } catch (err){
+      console.warn('clearExisting failed', err);
+    }
+  }
+
+  /***** Create category (server-generated thumbnail + header cell + column)
+       Uses win.generateGUID() if present; falls back to random id.
+       Returns Promise that resolves with { index } (col id used).
+  *****/
+  function createCategory(win, name){
+    return new Promise(resolve => {
+      try {
+        const $ = win.$;
+        const nextId = nextCategoryId(win); // numeric id for colN
+        const guid = (typeof win.generateGUID === 'function') ? win.generateGUID() : (Math.random().toString(36).slice(2));
+        const payload = { categoryName: name, guid: guid, mode: "createCategory" };
+
+        // Post to server to create thumbnail image file (site's own approach)
+        if($ && $.post){
+          $.post("Cart_CreateCSV.php", payload)
+            .always(function(){
+              // after server generates image, insert header and column
+              try {
+                const img = "temp/" + guid + ".png";
+                const table = win.document.getElementById('tab');
+                const headerRow = table.tHead.rows[0];
+                const bodyRow = table.tBodies[0].rows[0];
+                // Use the site's helper to generate header HTML (keeps consistent markup)
+                try {
+                  const thHTML = win.generateCatHeader(nextId, name, img, false);
+                  headerRow.insertAdjacentHTML('beforeend', thHTML);
+                } catch(e) {
+                  // fallback header
+                  headerRow.insertAdjacentHTML('beforeend', `<th>${name}</th>`);
+                }
+                // create the body cell with correct ul id
+                const td = bodyRow.insertCell(-1);
+                td.innerHTML = `<ul id="col${nextId}" class="sortableColumn"></ul>`;
+                // make sortable connectable
+                try { win.$(`#col${nextId}`).sortable({connectWith:".sortableColumn"}); } catch(e){}
+                // left thumbnail via helper (keeps same style)
+                try { win.$('#dvCategories').append(win.generateCatImage(name, img)); } catch(e){}
+                // push to cats[] so site sees it
+                try { win.cats.push({ name: name, screen: img, hex: "", data: "", save: "" }); } catch(e){}
+              } catch(err){
+                console.warn('createCategory finalize error', err);
+              }
+              resolve({ index: nextId });
+            });
+        } else {
+          // no jQuery.post available in iframe: create locally without server image
+          try {
+            const img = "icons/catQuestion.png";
+            const table = win.document.getElementById('tab');
+            const headerRow = table.tHead.rows[0];
+            const bodyRow = table.tBodies[0].rows[0];
+            try {
+              const thHTML = win.generateCatHeader(nextId, name, img, false);
+              headerRow.insertAdjacentHTML('beforeend', thHTML);
+            } catch(e){
+              headerRow.insertAdjacentHTML('beforeend', `<th>${name}</th>`);
+            }
+            const td = bodyRow.insertCell(-1);
+            td.innerHTML = `<ul id="col${nextId}" class="sortableColumn"></ul>`;
+            try { win.$ && win.$(`#col${nextId}`).sortable({connectWith:".sortableColumn"}); } catch(e){}
+            try { win.$('#dvCategories').append(win.generateCatImage(name, img)); } catch(e){}
+            try { win.cats.push({ name: name, screen: img, hex: "", data: "", save: "" }); } catch(e){}
+          } catch(ex){
+            console.warn('createCategory fallback error', ex);
+          }
+          resolve({ index: nextId });
+        }
+      } catch(err){
+        console.warn('createCategory unexpected error', err);
+        resolve({ index: null });
+      }
+    });
+  }
+
+  /***** Scoring & bucketing *****/
+  function matchScore(text, words){
+    let s = 0;
+    for(const w of words){
+      if(!w) continue;
+      if(text.indexOf(w) !== -1) s++;
+    }
+    return s;
+  }
+
+  function bucketGames(items, selectedStyles, minHits){
+    const buckets = {};
+    selectedStyles.forEach(s => { buckets[s] = []; });
+    items.forEach((it, idx) => {
+      const title = ((it.name || it.title || it.hex || '') + ' ' + (it.info || '')).toLowerCase();
+      let best=null, bestScore=0;
+      for(const s of selectedStyles){
+        const kws = KEYWORDS[s] || [];
+        const sc = matchScore(title, kws);
+        if(sc > bestScore){ bestScore = sc; best = s; }
+      }
+      if(best && bestScore >= minHits){
+        buckets[best].push(idx); // store 0-based index
+      }
+    });
+    return buckets;
+  }
+
+  // split largest buckets until we reach target or can't split
+  function pickCategoriesFromBuckets(buckets, totalMatched){
+    let entries = Object.entries(buckets).map(([name,list])=>({name, list})).filter(e=>e.list.length>0);
+    entries.sort((a,b)=>b.list.length - a.list.length);
+    const minCats = 6, maxCats = 15;
+    // target roughly totalMatched/3 but clamp
+    let target = Math.max(minCats, Math.min(maxCats, Math.ceil(totalMatched / 3)));
+    // can't have more non-empty categories than matched items
+    target = Math.min(target, totalMatched);
+
+    // if already enough, trim if too many
+    if(entries.length >= target){
+      return entries.slice(0, Math.min(entries.length, maxCats));
+    }
+
+    // else split the largest buckets until we reach target
+    let safety = 0;
+    while(entries.length < target && safety++ < 200){
+      entries.sort((a,b)=>b.list.length - a.list.length);
+      const big = entries[0];
+      if(!big || big.list.length <= 1) break;
+      const half = Math.ceil(big.list.length / 2);
+      const a = big.list.slice(0, half);
+      const b = big.list.slice(half);
+      entries.splice(0, 1, {name: big.name, list: a});
+      if(b.length) entries.splice(1, 0, {name: big.name + ' II', list: b});
+    }
+
+    // final clamp
+    if(entries.length > maxCats) entries = entries.slice(0, maxCats);
+    return entries;
+  }
+
+  /***** Create categories and move <li> nodes into them, move unmatched to dvUnused *****/
+  async function placeCategoriesAndDistribute(win, chosenEntries, items){
+    // create each category and move corresponding li nodes
+    const moved = new Set();
+    for(const entry of chosenEntries){
+      const res = await createCategory(win, entry.name);
+      const colId = res.index;
+      if(!colId) continue;
+      const ul = win.document.getElementById('col' + colId);
+      if(!ul) continue;
+      for(const itemIdx of entry.list){
+        const lid = liIdForIndex(itemIdx);
+        const li = win.document.getElementById(lid);
+        if(li){
+          ul.appendChild(li); // move node
+          moved.add(itemIdx);
+        }
+      }
+    }
+
+    // Move any remaining (unmatched) items into dvUnused (second column)
+    const dvUnused = win.document.getElementById('dvUnused');
+    if(dvUnused){
+      for(let i=0;i<items.length;i++){
+        if(!moved.has(i)){
+          const lid = liIdForIndex(i);
+          const li = win.document.getElementById(lid);
+          if(li) dvUnused.appendChild(li);
+        }
+      }
+    } else {
+      // fallback: find second column ul
+      const secondUl = win.document.querySelector('td:nth-child(2) ul.sortableColumn');
+      if(secondUl){
+        for(let i=0;i<items.length;i++){
+          if(!moved.has(i)){
+            const lid = liIdForIndex(i);
+            const li = win.document.getElementById(lid);
+            if(li) secondUl.appendChild(li);
+          }
+        }
+      }
+    }
+
+    try{ win.resizeColumnHeights(true); }catch(e){}
+  }
+
+  /***** Main: organizeNow *****/
+  async function organizeNow(){
+    setStatus('Organizing…');
+    const win = iframe.contentWindow;
+    if(!win){
+      alert('Cart iframe not ready');
+      setStatus('Iframe not ready');
+      return;
+    }
+
+    const items = win.items || [];
+    if(!items.length){
+      alert('No games loaded in the cart builder.');
+      setStatus('No games found');
+      return;
+    }
+
+    const selected = Array.from(document.querySelectorAll('#styleChecks input:checked')).map(cb=>cb.value);
+    if(selected.length === 0){
+      alert('Please pick at least one style.');
+      setStatus('Pick a style');
+      return;
+    }
+
+    const sliderVal = parseInt(document.getElementById('strengthSlider').value, 10);
+    const minHits = sliderToMinHits(sliderVal);
+    document.getElementById('strengthLabel').textContent = `${sliderVal}% (≥${minHits} hit${minHits>1?'s':''})`;
+
+    try {
+      // 1) move all existing li into dvUnused and clear old headers (safe)
+      clearExisting(win);
+
+      // 2) build buckets
+      const buckets = bucketGames(items, selected, minHits);
+      const totalMatched = Object.values(buckets).reduce((s,a)=>s + (a? a.length:0), 0);
+
+      if(totalMatched === 0){
+        alert('No matches at that strength. Lower strength or pick more styles.');
+        setStatus('No matches');
+        return;
+      }
+
+      // 3) choose categories (6..15) via splitting
+      const chosen = pickCategoriesFromBuckets(buckets, totalMatched);
+      if(!chosen.length){
+        alert('No categories chosen (unexpected).');
+        setStatus('No categories');
+        return;
+      }
+
+      // 4) create categories & distribute <li> nodes
+      await placeCategoriesAndDistribute(win, chosen, items);
+
+      setStatus(`Done — created ${chosen.length} categories and moved ${totalMatched} games. Unmatched are in Unsorted (second column).`);
+      alert(`Done — created ${chosen.length} categories and moved ${totalMatched} matched games. Unmatched games are in the second column.`);
+    } catch(err){
+      console.error('organizeNow error', err);
+      setStatus('Error during organization (see console)');
+      alert('An error occurred. See the browser console for details (Ctrl+Shift+K in Firefox).');
+    }
+  }
+
+  /***** UI wiring *****/
+  document.getElementById('organizeBtn').addEventListener('click', organizeNow);
+  document.getElementById('strengthSlider').addEventListener('input', (e)=>{
+    const v = parseInt(e.target.value,10);
+    const mh = sliderToMinHits(v);
+    document.getElementById('strengthLabel').textContent = `${v}% (≥${mh} hit${mh>1?'s':''})`;
+  });
+
+  fillStyles();
+  setStatus('Loading…');
+
+})();
+</script>
+</body>
+</html>

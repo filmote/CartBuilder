@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arduboy FX – Smart Organizer Wrapper</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg1:#0f172a; --bg2:#111827; --fg:#e5e7eb; --accent:#25AAE2; --muted:#9ca3af;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:var(--fg);
+    }
+    .panel {
+      position:fixed; inset:12px auto auto 12px; z-index:10000; width:320px;
+      background:rgba(17,24,39,.9); border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 20px 60px rgba(0,0,0,.4); border-radius:14px; padding:14px;
+      backdrop-filter: blur(10px);
+    }
+    .panel h1 { font-size:16px; margin:0 0 8px; color:#fff;}
+    .row { display:flex; gap:8px; align-items:center; margin:8px 0;}
+    select, button {
+      border-radius:8px; border:1px solid rgba(255,255,255,.15); background:#0b1220; color:#fff;
+      padding:8px 10px; font-size:14px;
+    }
+    button { background:var(--accent); border-color:transparent; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .group { margin:10px 0 4px; font-size:12px; color:var(--muted); }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .checks label { display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,.04); padding:6px 8px; border-radius:8px; }
+    .status { font-size:12px; color:var(--muted); margin-top:6px;}
+    iframe { display:none; width:100vw; height:100vh; border:none; }
+    .overlay {
+      position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:rgba(3,7,18,.92); z-index:9999;
+    }
+    .spinner {
+      width:48px; height:48px; border-radius:50%; border:4px solid rgba(255,255,255,.15);
+      border-top-color:var(--accent); animation:spin 1s linear infinite; margin-bottom:14px;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .bar { width:360px; max-width:80vw; height:8px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden;}
+    .fill { height:100%; width:0%; background:linear-gradient(90deg,#25AAE2,#5aa7f8); transition:width .3s; }
+  </style>
+</head>
+<body>
+
+  <!-- Control panel -->
+  <div class="panel">
+    <h1>Smart Cart Organizer</h1>
+
+    <div class="group">Template</div>
+    <div class="row">
+      <select id="cartTemplate" style="flex:1">
+        <option value="BigFX">Complete FX Collection</option>
+        <option value="Curated.csv">Curated Selection</option>
+        <option value="PPOT.csv">PPOT Collection</option>
+        <option value="arduboy-mini.csv">Arduboy Mini</option>
+        <option value="8BitCadeXL.csv">8BitCade XL</option>
+      </select>
+      <button id="reloadBtn" title="Reload template">Reload</button>
+    </div>
+
+    <div class="group">Game styles</div>
+    <div class="checks" id="styleChecks">
+      <label><input type="checkbox" value="Action" checked> Action</label>
+      <label><input type="checkbox" value="Puzzle" checked> Puzzle</label>
+      <label><input type="checkbox" value="Arcade" checked> Arcade</label>
+      <label><input type="checkbox" value="Adventure"> Adventure</label>
+      <label><input type="checkbox" value="Platformer"> Platformer</label>
+      <label><input type="checkbox" value="Shooter"> Shooter</label>
+      <label><input type="checkbox" value="Racing"> Racing</label>
+      <label><input type="checkbox" value="Strategy"> Strategy</label>
+      <label><input type="checkbox" value="RPG"> RPG</label>
+      <label><input type="checkbox" value="Sports"> Sports</label>
+    </div>
+
+    <div class="row">
+      <button id="organizeBtn" style="flex:1" disabled>Organize</button>
+    </div>
+
+    <div class="status" id="status">Waiting to load Cart Builder…</div>
+  </div>
+
+  <!-- Loader -->
+  <div class="overlay" id="overlay">
+    <div class="spinner"></div>
+    <div style="margin:6px 0 10px">Loading Cart Builder…</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <!-- Cart Builder -->
+  <iframe id="cartIframe"></iframe>
+
+<script>
+(() => {
+  // Keyword definitions per style
+  const CATEGORY_DEFS = {
+    Action:     { name:"Action",     kw:["action","fight","combat","battle","war","hero","ninja","warrior","slash","brawl"] },
+    Puzzle:     { name:"Puzzle",     kw:["puzzle","logic","maze","brain","block","match","sokoban","sudoku","2048","tetris"] },
+    Arcade:     { name:"Arcade",     kw:["arcade","classic","retro","invaders","asteroids","pong","breakout","galaga","coin"] },
+    Adventure:  { name:"Adventure",  kw:["adventure","quest","explore","dungeon","journey","story","map","cave"] },
+    Platformer: { name:"Platformer", kw:["platform","jump","run","mario","sonic","climb","spike"] },
+    Shooter:    { name:"Shooter",    kw:["shoot","shooter","laser","bullet","space","alien","blast","gun"] },
+    Racing:     { name:"Racing",     kw:["race","racing","car","drive","kart","speed","bike"] },
+    Strategy:   { name:"Strategy",   kw:["strategy","tactics","chess","tower","defense","plan","grid"] },
+    RPG:        { name:"RPG",        kw:["rpg","level","quest","magic","fantasy","xp","inventory"] },
+    Sports:     { name:"Sports",     kw:["sport","tennis","soccer","golf","basketball","race","runner","ski"] }
+  };
+
+  const overlay = document.getElementById('overlay');
+  const fill = document.getElementById('fill');
+  const statusEl = document.getElementById('status');
+  const iframe = document.getElementById('cartIframe');
+
+  let cartLoaded = false;
+
+  const setStatus = (t) => statusEl.textContent = t;
+  const prog = (p) => fill.style.width = p + '%';
+
+  function buildURL() {
+    const t = document.getElementById('cartTemplate').value;
+    let url = 'https://www.bloggingadeadhorse.com/cart/CartBuilder.html';
+    if (t === 'BigFX') url += '?file=flashcart-index&list=BigFX';
+    if (t === 'Curated.csv') url += '?list=Curated.csv';
+    if (t === 'PPOT.csv') url += '?file=PPOT.csv&list=Curated.csv&extraCats=PPOT_Cats.csv';
+    if (t === 'arduboy-mini.csv') url += '?file=arduboy-mini.csv&list=BigMini';
+    if (t === '8BitCadeXL.csv') url += '?file=8BitCadeXL.csv&list=8BitCadeXL.csv';
+    return url;
+  }
+
+  function loadCartBuilder() {
+    overlay.style.display = 'flex';
+    prog(20);
+    setStatus('Loading Cart Builder…');
+
+    iframe.onload = () => {
+      prog(100);
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        iframe.style.display = 'block';
+        cartLoaded = true;
+        document.getElementById('organizeBtn').disabled = false;
+        setStatus('Cart Builder loaded. Ready to organize.');
+      }, 250);
+    };
+
+    iframe.src = buildURL();
+
+    // cosmetic progress
+    let p = 20;
+    const id = setInterval(() => {
+      if (cartLoaded || p >= 95) return clearInterval(id);
+      p += Math.random() * 8;
+      prog(Math.min(95, p));
+    }, 200);
+  }
+
+  // Helper: robustly get header/body rows
+  function getTableRows(win) {
+    const table = win.document.getElementById('tab');
+    if (!table) throw new Error('Cannot find #tab table inside Cart Builder.');
+    const thead = table.tHead || table.querySelector('thead');
+    const headerRow = thead && thead.rows && thead.rows[0] ? thead.rows[0] : thead.querySelector('tr');
+    // TBODY is auto-inserted by the browser
+    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector('tbody');
+    const bodyRow = tbody && tbody.rows && tbody.rows[0] ? tbody.rows[0] : tbody.querySelector('tr');
+    if (!headerRow || !bodyRow) throw new Error('Cannot resolve header/body rows.');
+    return { headerRow, bodyRow, table, tbody };
+  }
+
+  // Remove all category columns (keep first two fixed cells)
+  function clearColumns(win) {
+    const { headerRow, bodyRow } = getTableRows(win);
+    while (headerRow.cells.length > 2) headerRow.deleteCell(2);
+    while (bodyRow.cells.length > 2) bodyRow.deleteCell(2);
+    // clear game lists in existing columns & Unused to avoid stale LIs
+    win.$(".sortableColumn").empty();
+    // Keep dvCategories (palette) intact
+  }
+
+  // Create a category image on server & add a header + column
+  function createCategoryColumn(win, name, index) {
+    return new Promise((resolve) => {
+      const $ = win.$;
+      const guid = (win.generateGUID ? win.generateGUID() : Math.random().toString(36).slice(2));
+      const payload = { categoryName: name, guid, mode: "createCategory" };
+
+      const finalize = () => {
+        const imgPath = "temp/" + guid + ".png";
+        const { headerRow, bodyRow } = getTableRows(win);
+        // Add header th using the site’s generator (black & white image)
+        const thHTML = win.generateCatHeader(index, name, imgPath, false);
+        headerRow.insertAdjacentHTML('beforeend', thHTML);
+        // Add matching body td + UL
+        const td = bodyRow.insertCell(-1);
+        td.setAttribute('valign','top');
+        td.innerHTML = `<ul id="col${index}" class="sortableColumn" style="min-height:10px;"></ul>`;
+        // Activate sortable like the site does
+        win.$(`#col${index}`).sortable({
+          connectWith: ".sortableColumn",
+          receive: function(){ win.resizeColumnHeights(true); },
+          update: function(){ try { win.suppressOpenInfoDlg = true; } catch(e){} }
+        });
+        // Let the site re-measure
+        win.resizeColumnHeights(true);
+        resolve({ name, index, img: imgPath });
+      };
+
+      // Use the site’s PHP to generate the black/white text image
+      try {
+        $.post("Cart_CreateCSV.php", payload)
+          .always(() => finalize()); // finalize on success or fail (fallback still creates the col)
+      } catch (e) {
+        finalize();
+      }
+    });
+  }
+
+  // Build selected categories -> columns (in order), returns map {Name -> colIndex}
+  async function buildSelectedColumns(win, selectedNames) {
+    clearColumns(win);
+    const mapping = {};
+    // Start indices at 1 (matching how site numbers col1, col2, …)
+    for (let i = 0; i < selectedNames.length; i++) {
+      const name = selectedNames[i];
+      const colIndex = i + 1;
+      await createCategoryColumn(win, name, colIndex);
+      mapping[name] = colIndex;
+    }
+    return mapping;
+  }
+
+  // Assign games to columns by keywords; unmatched go to Unused
+  function distributeGames(win, selectedNames) {
+    const defs = CATEGORY_DEFS;
+    const mapNameToCol = {};
+    // Build a quick lookup of column indices
+    // Read from DOM: any existing #colN (starting at 1)
+    // But we also just created them in order, so:
+    selectedNames.forEach((name, i) => mapNameToCol[name] = (i + 1));
+
+    const unused = win.document.getElementById('dvUnused');
+
+    (win.items || []).forEach((game, idx0) => {
+      const i = idx0 + 1; // openInfo is 1-based in site code
+      const hay = [
+        (game.name || ''),
+        (game.info || ''),
+        (game.developer || '')
+      ].join(' ').toLowerCase();
+
+      let placed = false;
+      for (const name of selectedNames) {
+        const def = defs[name];
+        if (!def) continue;
+        if (def.kw.some(k => hay.includes(k))) {
+          const colId = 'col' + mapNameToCol[name];
+          const ul = win.document.getElementById(colId);
+          if (ul) {
+            const li = win.document.createElement('li');
+            li.id = 'li' + i;
+            li.innerHTML = `<img class="game" onclick="openInfo(${i});" src="${game.screen}" />`;
+            ul.appendChild(li);
+            placed = true;
+          }
+          break;
+        }
+      }
+
+      if (!placed && unused) {
+        const li = win.document.createElement('li');
+        li.id = 'li' + i;
+        li.innerHTML = `<img class="game" onclick="openInfo(${i});" src="${game.screen}" />`;
+        unused.appendChild(li);
+      }
+    });
+
+    win.resizeColumnHeights(true);
+  }
+
+  // UI actions
+  document.getElementById('reloadBtn').addEventListener('click', () => {
+    cartLoaded = false;
+    document.getElementById('organizeBtn').disabled = true;
+    loadCartBuilder();
+  });
+
+  document.getElementById('organizeBtn').addEventListener('click', async () => {
+    if (!cartLoaded) return;
+    const win = iframe.contentWindow;
+    if (!win || !win.$ || !win.generateCatHeader) {
+      alert('Cart Builder is not ready yet.'); return;
+    }
+
+    // Gather selected styles
+    const selected = Array.from(document.querySelectorAll('#styleChecks input:checked'))
+      .map(cb => cb.value)
+      .filter(v => CATEGORY_DEFS[v]);
+
+    if (selected.length === 0) {
+      alert('Select at least one game style.'); return;
+    }
+
+    setStatus('Creating categories…');
+
+    try {
+      await buildSelectedColumns(win, selected);
+      setStatus('Assigning games to categories…');
+      distributeGames(win, selected);
+      setStatus('Done! You can now drag games around or export/flash from the Cart Builder.');
+      alert('Categories created in the top row and games assigned.');
+    } catch (e) {
+      console.error(e);
+      setStatus('Something went wrong while creating categories.');
+      alert('Could not complete organization.');
+    }
+  });
+
+  // Auto-load on page ready
+  window.addEventListener('load', loadCartBuilder);
+})();
+</script>
+</body>
+</html>

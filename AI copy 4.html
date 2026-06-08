@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Arduboy FX — Smart Organizer (Wrapper, No Duplicates)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --brand:#25AAE2;
+      --panel:#16181c;
+      --panel2:#1d2127;
+      --text:#e8eaed;
+      --muted:#aab2bd;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#0d1117;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu}
+    iframe{display:none;width:100vw;height:100vh;border:none}
+    .panel{
+      position:fixed;top:16px;left:16px;z-index:10000;width:360px;
+      background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border:1px solid #2a2f37;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);
+      user-select:none;
+    }
+    .panel-header{
+      padding:10px 12px;display:flex;align-items:center;justify-content:space-between;
+      border-bottom:1px solid #2a2f37;background:#0f141b;border-radius:14px 14px 0 0;cursor:grab;
+    }
+    .panel-body{padding:12px}
+    .row{margin:8px 0}
+    .hint{color:var(--muted);font-size:12px}
+    select,button,input[type=range]{width:100%;border:none;border-radius:10px;background:#1f2630;color:var(--text);padding:10px 12px;font-size:14px;outline:none}
+    button{background:var(--brand);font-weight:700;letter-spacing:.2px;cursor:pointer}
+    .grid{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:240px;overflow:auto;padding-right:6px}
+    .check{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;background:#171b21;border:1px solid #2a2f37}
+    .check input{accent-color:var(--brand)}
+    .overlay{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9000}
+    .spinner{width:42px;height:42px;border:4px solid #778;border-top-color:var(--brand);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .small{font-size:12px;color:var(--muted)}
+    .note{font-size:12px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+
+<!-- Control Panel -->
+<div class="panel" id="controlPanel">
+  <div class="panel-header" id="panelHandle">
+    <div style="font-weight:700">Smart Organizer</div>
+    <div class="small" id="status">Waiting…</div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="hint">Template</div>
+      <select id="cartTemplate">
+        <option value="BigFX">BigFX (All)</option>
+        <option value="Curated.csv">Curated</option>
+        <option value="PPOT.csv">PPOT</option>
+        <option value="arduboy-mini.csv">Arduboy Mini</option>
+        <option value="8BitCadeXL.csv">8BitCade XL</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="hint">Styles — choose as many as you like</div>
+      <div class="grid" id="styleChecks"></div>
+    </div>
+
+    <div class="row">
+      <div class="hint">Match strength (higher = stricter)</div>
+      <input type="range" id="strengthSlider" min="1" max="100" value="65">
+      <div class="small" id="strengthLabel">65% (≥2 keyword hits)</div>
+    </div>
+
+    <div class="row">
+      <button id="organizeBtn" disabled>Organize</button>
+      <div class="note">Unmatched games go into the Unsorted column so you can drag them.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <div style="margin-top:10px">Loading Cart Builder…</div>
+</div>
+
+<!-- Cart Site -->
+<iframe id="cartIframe"></iframe>
+
+<script>
+(() => {
+  // ---------- Styles & Keywords ----------
+  const STYLES = ["Action","Arcade","Adventure","Platformer","Shooter","Racing","RPG","Strategy","Puzzle","Sports","Roguelike","Stealth","Horror","Rhythm","Fighting","Space","Retro","Casual","Logic","Sim","Survival","Card","Board","Trivia","Word","Pinball","Breakout","Sandbox"];
+  const KEYWORDS = {
+    Action:["action","fight","brawl","slash","combat","hero","battle","attack","assault","melee"],
+    Arcade:["arcade","retro","coin","cabinet","classic","fast","reflex","highscore","oldschool"],
+    Adventure:["quest","adventure","explore","story","journey","treasure","island","cave","mystery"],
+    Platformer:["jump","platform","run","leap","ladder","bounce","side-scroller","spike","stage"],
+    Shooter:["shoot","gun","laser","blaster","bullet","rifle","missile","space-invader","alien"],
+    Racing:["race","rally","kart","speed","track","lap","drift","car","vehicle"],
+    RPG:["rpg","roleplay","dungeon","magic","dragon","sword","level","xp","mana","character"],
+    Strategy:["strategy","tactics","chess","tile","build","conquer","empire","tower","plan","defend"],
+    Puzzle:["puzzle","logic","match","block","tile","maze","riddle","brain","2048","merge","swap","slide"],
+    Sports:["sport","soccer","football","basketball","tennis","golf","hockey","race","ski"],
+    Roguelike:["rogue","roguelike","procedural","permadeath","random","dungeon","crawl"],
+    Stealth:["stealth","sneak","hide","shadow","silent","spy","infiltrate","assassin"],
+    Horror:["horror","ghost","zombie","scary","haunt","fear","dark","monster","terror"],
+    Rhythm:["rhythm","beat","music","tempo","tap","dance","song","note"],
+    Fighting:["fighting","fight","combo","punch","kick","karate","dojo","versus","spar"],
+    Space:["space","galaxy","star","orbit","asteroid","ship","cosmo","alien"],
+    Retro:["retro","8bit","pixel","vintage","classic","oldschool","nostalgia"],
+    Casual:["casual","easy","idle","relax","simple","tap","one-touch"],
+    Logic:["logic","deduce","solve","math","proof","reason","riddle"],
+    Sim:["sim","simulation","tycoon","manage","city","train","flight","farm"],
+    Survival:["survival","survive","craft","hunger","shelter","thirst","zombie","hardcore"],
+    Card:["card","deck","poker","solitaire","hand","blackjack","trick"],
+    Board:["board","tile","go","monopoly","checkers","chess"],
+    Trivia:["trivia","quiz","question","answer","fact","knowledge"],
+    Word:["word","letter","anagram","spell","type","vocab"],
+    Pinball:["pinball","flipper","bumper","table"],
+    Breakout:["breakout","brick","paddle","ball","bat","wall","smash"],
+    Sandbox:["sandbox","open","creative","toy","free","build","play"]
+  };
+
+  // ---------- UI refs ----------
+  const overlay = document.getElementById('overlay');
+  const iframe = document.getElementById('cartIframe');
+  const statusEl = document.getElementById('status');
+  const organizeBtn = document.getElementById('organizeBtn');
+
+  function setStatus(msg){ statusEl.textContent = msg; }
+  function sliderToMinHits(v){ if(v<=40) return 1; if(v<=75) return 2; return 3; }
+  function liIdForIndex(i){ return 'li' + (i + 1); }
+
+  // Fill style checkboxes
+  function fillStyles(){
+    const grid = document.getElementById('styleChecks'); grid.innerHTML = '';
+    const defaults = new Set(["Action","Puzzle","Arcade","Platformer","Shooter","RPG","Strategy"]);
+    STYLES.forEach(s=>{
+      const lbl = document.createElement('label');
+      lbl.className = 'check';
+      lbl.innerHTML = `<input type="checkbox" value="${s}" ${defaults.has(s)?'checked':''}><span>${s}</span>`;
+      grid.appendChild(lbl);
+    });
+  }
+
+  // Build iframe URL
+  function buildURL(){
+    const t = document.getElementById('cartTemplate').value;
+    let url = 'https://www.bloggingadeadhorse.com/cart/CartBuilder.html';
+    if(t==='BigFX') url+='?file=flashcart-index&list=BigFX';
+    if(t==='Curated.csv') url+='?list=Curated.csv';
+    if(t==='PPOT.csv') url+='?file=PPOT.csv&list=Curated.csv&extraCats=PPOT_Cats.csv';
+    if(t==='arduboy-mini.csv') url+='?file=arduboy-mini.csv&list=BigMini';
+    if(t==='8BitCadeXL.csv') url+='?file=8BitCadeXL.csv&list=8BitCadeXL.csv';
+    return url;
+  }
+
+  iframe.onload = () => {
+    overlay.style.display = 'none';
+    iframe.style.display = 'block';
+    organizeBtn.disabled = false;
+    setStatus('Ready');
+  };
+  iframe.src = buildURL();
+
+  // (dragging code omitted for brevity — same as before)
+
+  // --- Matching helpers ---
+  function matchScore(text, words){ return words.reduce((a,w)=>a+(text.includes(w)?1:0),0); }
+  function bucketGames(items, selected, minHits){
+    const buckets={}; selected.forEach(s=>buckets[s]=[]);
+    items.forEach((it,i)=>{
+      const txt=((it.name||it.title||'')+' '+(it.info||'')).toLowerCase();
+      let best=null,score=0;
+      for(const s of selected){
+        const sc=matchScore(txt,KEYWORDS[s]||[]);
+        if(sc>score){score=sc;best=s;}
+      }
+      if(best && score>=minHits) buckets[best].push(i);
+    });
+    return buckets;
+  }
+  function pickCategories(buckets){
+    return Object.entries(buckets).map(([n,l])=>({name:n,list:l})).filter(e=>e.list.length>0);
+  }
+
+  // --- Organizer main ---
+  async function organizeNow(){
+    setStatus('Organizing…');
+    const win = iframe.contentWindow;
+    if(!win){ alert('Iframe not ready'); return; }
+
+    const items = win.items||[];
+    if(!items.length){ alert('No games loaded'); return; }
+
+    const selected = Array.from(document.querySelectorAll('#styleChecks input:checked')).map(cb=>cb.value);
+    const strength = +document.getElementById('strengthSlider').value;
+    const minHits = sliderToMinHits(strength);
+
+    const buckets = bucketGames(items,selected,minHits);
+    const cats = pickCategories(buckets);
+
+    // clear existing UI
+    win.document.getElementById('dvUnused')?.append(...win.document.querySelectorAll('ul.sortableColumn li'));
+    const tab=win.document.getElementById('tab');
+    if(tab){
+      const h=tab.tHead.rows[0], b=tab.tBodies[0].rows[0];
+      while(h.cells.length>2)h.deleteCell(2);
+      while(b.cells.length>2)b.deleteCell(2);
+    }
+
+    // create categories
+    for(const c of cats){
+      const th=tab.tHead.rows[0].insertCell(-1); th.outerHTML=`<th>${c.name}</th>`;
+      const td=tab.tBodies[0].rows[0].insertCell(-1);
+      const ul=win.document.createElement('ul'); ul.className='sortableColumn'; td.appendChild(ul);
+      c.list.forEach(i=>ul.appendChild(win.document.getElementById('li'+(i+1))));
+    }
+
+    try{ win.resizeColumnHeights(true); }catch(e){}
+    setStatus('Done');
+  }
+
+  // --- Hook up controls ---
+  fillStyles();
+  organizeBtn.onclick=organizeNow;
+  document.getElementById('strengthSlider').oninput=e=>{
+    const v=+e.target.value;
+    const hits=sliderToMinHits(v);
+    document.getElementById('strengthLabel').textContent=`${v}% (≥${hits} keyword hits)`;
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+[21-Mar-2026 05:49:06 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home12/blogging/public_html/cart/add_book.php:70
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:50:15 UTC] PHP Warning:  Undefined variable $pdo in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:50:15 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home12/blogging/public_html/cart/add_book.php:70
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:54:14 UTC] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:54:16 UTC] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:46 UTC] PHP Warning:  Undefined array key "title" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:46 UTC] PHP Warning:  Undefined array key "author" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:46 UTC] PHP Warning:  Undefined array key "date" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:46 UTC] PHP Warning:  Undefined variable $conn in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:55:46 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home12/blogging/public_html/cart/add_book.php:72
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:55:56 UTC] PHP Warning:  Undefined variable $conn in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:55:56 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home12/blogging/public_html/cart/add_book.php:72
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:55:59 UTC] PHP Warning:  Undefined array key "title" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:59 UTC] PHP Warning:  Undefined array key "author" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:59 UTC] PHP Warning:  Undefined array key "date" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:55:59 UTC] PHP Warning:  Undefined variable $conn in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:55:59 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home12/blogging/public_html/cart/add_book.php:72
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 05:58:33 UTC] PHP Warning:  Undefined array key "title" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:58:33 UTC] PHP Warning:  Undefined array key "author" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:58:33 UTC] PHP Warning:  Undefined array key "date" in /home12/blogging/public_html/cart/add_book.php on line 70
+[21-Mar-2026 05:58:33 UTC] PHP Warning:  Und  
+[21-Mar-2026 05:58:33 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home12/blogging/public_html/cart/add_book.php:72
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 72
+[21-Mar-2026 06:01:53 UTC] PHP Warning:  Undefined array key "title" in /home12/blogging/public_html/cart/add_book.php on line 77
+[21-Mar-2026 06:01:53 UTC] PHP Warning:  Undefined array key "author" in /home12/blogging/public_html/cart/add_book.php on line 77
+[21-Mar-2026 06:01:53 UTC] PHP Warning:  Undefined array key "date" in /home12/blogging/public_html/cart/add_book.php on line 77
+[21-Mar-2026 06:01:53 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1 in /home12/blogging/public_html/cart/add_book.php:79
+Stack trace:
+#0 /home12/blogging/public_html/cart/add_book.php(79): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 79
+[21-Mar-2026 06:02:55 UTC] PHP Warning:  Undefined array key "title" in /home12/blogging/public_html/cart/add_book.php on line 76
+[21-Mar-2026 06:12:32 UTC] PHP Parse error:  syntax error, unexpected variable "$export" in /home12/blogging/public_html/cart/Books.php on line 91
+[21-Mar-2026 06:12:34 UTC] PHP Parse error:  syntax error, unexpected variable "$export" in /home12/blogging/public_html/cart/Books.php on line 91
+[21-Mar-2026 06:12:36 UTC] PHP Parse error:  syntax error, unexpected variable "$export" in /home12/blogging/public_html/cart/Books.php on line 91
+[21-Mar-2026 06:58:17 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysql_set_charset() in /home12/blogging/public_html/cart/Books.php:99
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 99
+[21-Mar-2026 06:58:20 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysql_set_charset() in /home12/blogging/public_html/cart/Books.php:99
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 99
+[21-Mar-2026 18:30:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[21-Mar-2026 18:30:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[21-Mar-2026 18:30:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[21-Mar-2026 23:23:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 's Go (So We Can Get Back)','Tweedy, Jeff',2018)' at line 1 in /home12/blogging/public_html/cart/add_book.php:80
+Stack trace:
+#0 /home12/blogging/public_html/cart/add_book.php(80): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/add_book.php on line 80
+[21-Mar-2026 23:30:58 UTC] PHP Parse error:  syntax error, unexpected identifier "Author" in /home12/blogging/public_html/cart/Books.php on line 90
+[21-Mar-2026 23:31:01 UTC] PHP Parse error:  syntax error, unexpected identifier "Author" in /home12/blogging/public_html/cart/Books.php on line 90
+[21-Mar-2026 23:34:43 UTC] PHP Parse error:  syntax error, unexpected token "}" in /home12/blogging/public_html/cart/Books.php on line 93
+[21-Mar-2026 23:34:45 UTC] PHP Parse error:  syntax error, unexpected token "}" in /home12/blogging/public_html/cart/Books.php on line 93
