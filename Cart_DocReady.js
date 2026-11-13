@@ -32,7 +32,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.52
+// V2.56
 var categoryDialog;
 var uploadDialog;
 var uploadHEXDialog;
@@ -768,7 +768,7 @@ $(document).ready(function () {
         if (fileName.toLowerCase()=="arduboy-mini.csv")     { fileName = "./Cart_GetList.php?listId=7&filename=file"; }
         if (fileName.toLowerCase()=="bigfx.csv")            { fileName = "./Cart_GetList.php?listId=8&filename=file"; }
         if (fileName.toLowerCase()=="bigmini.csv")          { fileName = "./Cart_GetList.php?listId=9&filename=file"; }
-        if (fileName.toLowerCase()=="arduboyc.csv")         { fileName = "./Cart_GetList.php?listId=10&filename=file"; }
+        if (fileName.toLowerCase()=="arduboyfxc.csv")       { fileName = "./Cart_GetList.php?listId=11&filename=file"; }
 
         if (fileName.toLowerCase()=="flashcart-index")      { fileName = "./Cart_GetList.php?listId=1&filename=file"; }
         if (fileName.toLowerCase()=="ppot")                 { fileName = "./Cart_GetList.php?listId=2&filename=file"; }
@@ -779,7 +779,7 @@ $(document).ready(function () {
         if (fileName.toLowerCase()=="arduboy-mini")         { fileName = "./Cart_GetList.php?listId=7&filename=file"; }
         if (fileName.toLowerCase()=="bigfx")                { fileName = "./Cart_GetList.php?listId=8&filename=file"; }
         if (fileName.toLowerCase()=="bigmini")              { fileName = "./Cart_GetList.php?listId=9&filename=file"; }
-        if (fileName.toLowerCase()=="arduboyc")             { fileName = "./Cart_GetList.php?listId=10&filename=file"; }
+        if (fileName.toLowerCase()=="arduboyfxc")           { fileName = "./Cart_GetList.php?listId=11&filename=file"; }
 
     }
 
@@ -796,7 +796,7 @@ $(document).ready(function () {
         if (fullList.toLowerCase()=="./arduboy-mini.csv")     { fullList = "./Cart_GetList.php?listId=7&filename=full"; }
         if (fullList.toLowerCase()=="./bigfx.csv")            { fullList = "./Cart_GetList.php?listId=8&filename=full"; }
         if (fullList.toLowerCase()=="./bigmini.csv")          { fullList = "./Cart_GetList.php?listId=9&filename=full"; }
-        if (fullList.toLowerCase()=="./arduboyc.csv")         { fullList = "./Cart_GetList.php?listId=10&filename=full"; }
+        if (fullList.toLowerCase()=="./arduboyfxc.csv")       { fullList = "./Cart_GetList.php?listId=11&filename=full"; }
 
         if (fullList.toLowerCase()=="./flashcart-index")      { fullList = "./Cart_GetList.php?listId=1&filename=full"; }
         if (fullList.toLowerCase()=="./ppot")                 { fullList = "./Cart_GetList.php?listId=2&filename=full"; }
@@ -807,7 +807,7 @@ $(document).ready(function () {
         if (fullList.toLowerCase()=="./arduboy-mini")         { fullList = "./Cart_GetList.php?listId=7&filename=full"; }
         if (fullList.toLowerCase()=="./bigfx")                { fullList = "./Cart_GetList.php?listId=8&filename=full"; }
         if (fullList.toLowerCase()=="./bigmini")              { fullList = "./Cart_GetList.php?listId=9&filename=full"; }
-        if (fullList.toLowerCase()=="./arduboyc")             { fullList = "./Cart_GetList.php?listId=10&filename=full"; }
+        if (fullList.toLowerCase()=="./arduboyfxc")           { fullList = "./Cart_GetList.php?listId=11&filename=full"; }
 
     }
 
@@ -992,7 +992,7 @@ $(document).ready(function () {
             $('#btnFlashDevice').click(function () {
 
                 if (!("serial" in navigator)) {
-                    alert("Please use Chromium based browsers!");
+                    alert("Web Serail not found. Please update your browser!");
                     return;
                 }
 

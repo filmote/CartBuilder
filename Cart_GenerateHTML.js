@@ -32,7 +32,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.52
+// V2.56
 
 // First pass:  Render the categories and items used in the selected cart. 
 
@@ -171,7 +171,7 @@ function generateHtmlTable(data) {
     });
 
     html += '</ul></td></tr></table>';
-    html += '<select hidden name="loader" id="loader" class="comboBox"><option value="arduboy-fx-loader.png">Arduboy</option><option value="arduboy-mini-loader.png">Arduboy Mini</option><option value="8bitcade_loader.png">8BitCade XL</option><option value="ppot_loader.png">PPOT</option><option value="SSD1306/arduboyloader.png">SSD1306</option><option value="category-screens/Wheezer_Homescreen.png">Wheezer</option></select>';
+    html += '<select hidden name="loader" id="loader" class="comboBox"><option value="arduboy-fx-loader.png">Arduboy</option><option value="arduboy-mini-loader.png">Arduboy Mini</option><option value="8bitcade_loader.png">8BitCade XL</option><option value="ppot_loader.png">PPOT</option><option value="SSD1306/arduboyloader.png">SSD1306</option><option value="category-screens/Wheezer_Homescreen.png">Wheezer</option><option value="arduboy-fxc-loader.png">Arduboy FXC</option></select>';
 
     $('#csv-display').append(html);
 
