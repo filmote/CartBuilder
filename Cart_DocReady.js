@@ -545,10 +545,10 @@ $(document).ready(function () {
                         if (typeof saveNameContent !== 'undefined') {
 
                             if (addToRepoChecked) {
-                                saveFile = "upload/" + baseFileName + "_1.bin";
+                                saveFile = "upload/" + baseFileName + "_2.bin";
                             }
                             else {
-                                saveFile = "temp/" + baseFileName + "_1.bin";
+                                saveFile = "temp/" + baseFileName + "_2.bin";
                             }
 
                         }

@@ -293,7 +293,7 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
         <td><img id="deleteBin" src="icons/deleteBin.png" width="32px" style="opacity: .25;"/></td>
         <td><a href="#" id="url" name="url" target="_new" title="Website"><img src="icons/url.png" width="32px" style="opacity: .25;"/></a></td>
         <td><a href="#" id="source" name="source" target="_new" title="Source Code"><img src="icons/source.png" width="32px" style="opacity: .25;"/></a></td>
-        <td><a href="#" id="downloadLink" name="downloadLink" download title="Download Hex File"><img src="icons/download.png" width="32px" style="opacity: .25;"/></a></td>
+        <td><a href="#" id="downloadLink" name="downloadLink" download title="Download Zip (hex, png and any bin files)"><img src="icons/download.png" width="32px" style="opacity: .25;"/></a></td>
         <!-- FlashCode -->
         <td>&nbsp;</td>
         <td><img id="uploadToDeviceLink" src="icons/Zap.png" width="20px" style="opacity: .25;"/></td>
@@ -387,4 +387,63 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
 <script src="Cart_Utils.js?V=V2.56"></script>
 <script src="Cart_ArduboyFile.js?V=V2.56"></script>
 <script src="Cart_UploadToDevice.js?V=V2.56"></script>
+
+<script type="text/javascript">
+/* ---- Download hex + png (+ optional data/save .bin files) as a single zip ---- */
+(function () {
+  function baseName(url) {
+    return decodeURIComponent(url.split('#')[0].split('?')[0].split('/').pop());
+  }
+
+  async function fetchBlob(url) {
+    var res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(baseName(url) + ' (HTTP ' + res.status + ')');
+    return await res.blob();
+  }
+
+  // Capture phase + stopImmediatePropagation so the plain link download doesn't also fire.
+  document.addEventListener('click', async function (ev) {
+    var link = ev.target.closest && ev.target.closest('#downloadLink');
+    if (!link) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    try {
+      var item = items[$('#itemId').val() - 1];       // same lookup the upload-to-device code uses
+      if (!item) throw new Error('No item selected');
+
+      // hex and png always; data/save .bin only when the item has them
+      var files = [
+        { url: item.hex,    name: baseName(item.hex) },
+        { url: item.screen, name: baseName(item.screen) }
+      ];
+      if (item.data) files.push({ url: item.data, name: baseName(item.data), alt: 'data' });
+      if (item.save) files.push({ url: item.save, name: baseName(item.save), alt: 'save' });
+
+      // data and save can share the same file name; keep both in the zip
+      var seen = {};
+      files.forEach(function (f) {
+        if (seen[f.name]) f.name = f.name.replace(/(\.[^.]*)?$/, '_' + (f.alt || 'file') + '$1');
+        seen[f.name] = true;
+      });
+
+      var blobs = await Promise.all(files.map(function (f) { return fetchBlob(f.url); }));
+      var zip = new JSZip();
+      files.forEach(function (f, i) { zip.file(f.name, blobs[i]); });
+
+      var content = await zip.generateAsync({ type: 'blob' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(content);
+      a.download = baseName(item.hex).replace(/\.hex$/i, '') + '.zip';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (err) {
+      console.error('Zip download failed', err);
+      alert('Sorry, the download could not be created: ' + err.message);
+    }
+  }, true);
+})();
+</script>
+
 
