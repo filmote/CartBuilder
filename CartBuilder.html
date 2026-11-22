@@ -293,7 +293,7 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
         <td><img id="deleteBin" src="icons/deleteBin.png" width="32px" style="opacity: .25;"/></td>
         <td><a href="#" id="url" name="url" target="_new" title="Website"><img src="icons/url.png" width="32px" style="opacity: .25;"/></a></td>
         <td><a href="#" id="source" name="source" target="_new" title="Source Code"><img src="icons/source.png" width="32px" style="opacity: .25;"/></a></td>
-        <td><a href="#" id="downloadLink" name="downloadLink" download title="Download Zip (hex, png and any bin files)"><img src="icons/download.png" width="32px" style="opacity: .25;"/></a></td>
+        <td><a href="#" id="downloadLink" name="downloadLink" download title="Download .arduboy file (hex, png, any bin files and info.json)"><img src="icons/download.png" width="32px" style="opacity: .25;"/></a></td>
         <!-- FlashCode -->
         <td>&nbsp;</td>
         <td><img id="uploadToDeviceLink" src="icons/Zap.png" width="20px" style="opacity: .25;"/></td>
@@ -389,7 +389,7 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
 <script src="Cart_UploadToDevice.js?V=V2.56"></script>
 
 <script type="text/javascript">
-/* ---- Download hex + png (+ optional data/save .bin files) as a single zip ---- */
+/* ---- Download an .arduboy package: zip of hex + png (+ optional data/save .bin files) + info.json ---- */
 (function () {
   function baseName(url) {
     return decodeURIComponent(url.split('#')[0].split('?')[0].split('/').pop());
@@ -399,6 +399,41 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
     var res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(baseName(url) + ' (HTTP ' + res.status + ')');
     return await res.blob();
+  }
+
+  // item.info holds HTML; info.json wants plain text
+  function htmlToText(html) {
+    var div = document.createElement('div');
+    div.innerHTML = (html || '').replace(/<br\s*\/?>/gi, '\n');
+    return (div.textContent || '').trim();
+  }
+
+  function has(v) { return v !== undefined && v !== null && String(v).trim() !== ''; }
+
+  function buildInfo(item, hexFile, pngFile, dataFile, saveFile) {
+    var binary = {
+      title: item.name,
+      filename: hexFile.name,
+      device: (dataFile || saveFile) ? 'ArduboyFX' : 'Arduboy'
+    };
+    if (dataFile) binary.flashdata = dataFile.name;
+    if (saveFile) binary.flashsave = saveFile.name;
+    binary.cartimage = pngFile.name;
+
+    var info = { schemaVersion: 3, title: item.name };
+    if (has(item.version))   info.version     = String(item.version);
+    if (has(item.developer)) info.author      = item.developer;
+    if (has(item.info))      info.description = htmlToText(item.info);
+    if (has(item.url))       info.url         = item.url;
+    if (has(item.source))    info.sourceUrl   = item.source;
+    if (has(item.start) && item.start != 'na') {
+      info.start = item.start;
+      info.end   = item.end;
+      info.hash  = item.hash == 1;
+    }
+    info.binaries    = [binary];
+    info.screenshots = [{ filename: pngFile.name }];
+    return info;
   }
 
   // Capture phase + stopImmediatePropagation so the plain link download doesn't also fire.
@@ -413,15 +448,14 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
       if (!item) throw new Error('No item selected');
 
       // hex and png always; data/save .bin only when the item has them
-      var files = [
-        { url: item.hex,    name: baseName(item.hex) },
-        { url: item.screen, name: baseName(item.screen) }
-      ];
-      if (item.data) files.push({ url: item.data, name: baseName(item.data), alt: 'data' });
-      if (item.save) files.push({ url: item.save, name: baseName(item.save), alt: 'save' });
+      var hexFile  = { url: item.hex,    name: baseName(item.hex) };
+      var pngFile  = { url: item.screen, name: baseName(item.screen) };
+      var dataFile = has(item.data) ? { url: item.data, name: baseName(item.data), alt: 'data' } : null;
+      var saveFile = has(item.save) ? { url: item.save, name: baseName(item.save), alt: 'save' } : null;
+      var files = [hexFile, pngFile, dataFile, saveFile].filter(Boolean);
 
-      // data and save can share the same file name; keep both in the zip
-      var seen = {};
+      // data and save can share the same file name; keep both in the package
+      var seen = { 'info.json': true };
       files.forEach(function (f) {
         if (seen[f.name]) f.name = f.name.replace(/(\.[^.]*)?$/, '_' + (f.alt || 'file') + '$1');
         seen[f.name] = true;
@@ -430,16 +464,17 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
       var blobs = await Promise.all(files.map(function (f) { return fetchBlob(f.url); }));
       var zip = new JSZip();
       files.forEach(function (f, i) { zip.file(f.name, blobs[i]); });
+      zip.file('info.json', JSON.stringify(buildInfo(item, hexFile, pngFile, dataFile, saveFile), null, 2));
 
-      var content = await zip.generateAsync({ type: 'blob' });
+      var content = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(content);
-      a.download = baseName(item.hex).replace(/\.hex$/i, '') + '.zip';
+      a.download = hexFile.name.replace(/\.hex$/i, '') + '.arduboy';
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     } catch (err) {
-      console.error('Zip download failed', err);
+      console.error('.arduboy download failed', err);
       alert('Sorry, the download could not be created: ' + err.message);
     }
   }, true);
