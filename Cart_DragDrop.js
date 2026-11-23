@@ -1,4 +1,4 @@
-// V2.56
+// V2.57
 
 function allowDrop(ev) {
   ev.preventDefault();

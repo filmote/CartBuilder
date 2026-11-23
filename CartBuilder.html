@@ -8,8 +8,8 @@
   <meta charset="UTF-8">
   <title>Cart Builder</title>
   <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
-  <link rel="stylesheet" href="Cart.css?v=V2.56" />
-  <link rel="stylesheet" href="style.css?v=V2.56" />
+  <link rel="stylesheet" href="Cart.css?v=V2.57" />
+  <link rel="stylesheet" href="style.css?v=V2.57" />
   <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
@@ -382,11 +382,11 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
   var fullList;
   var extraCats;
 </script>
-<script src="Cart_DocReady.js?V=V2.56"></script>
-<script src="Cart_GenerateHTML.js?V=V2.56"></script>
-<script src="Cart_Utils.js?V=V2.56"></script>
-<script src="Cart_ArduboyFile.js?V=V2.56"></script>
-<script src="Cart_UploadToDevice.js?V=V2.56"></script>
+<script src="Cart_DocReady.js?V=V2.57"></script>
+<script src="Cart_GenerateHTML.js?V=V2.57"></script>
+<script src="Cart_Utils.js?V=V2.57"></script>
+<script src="Cart_ArduboyFile.js?V=V2.57"></script>
+<script src="Cart_UploadToDevice.js?V=V2.57"></script>
 
 <script type="text/javascript">
 /* ---- Download an .arduboy package: zip of hex + png (+ optional data/save .bin files) + info.json ---- */
@@ -410,11 +410,24 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
 
   function has(v) { return v !== undefined && v !== null && String(v).trim() !== ''; }
 
+  // Lists that are built for the Arduboy Mini, identified by the ?file= URL parameter
+  var MINI_LISTS = ['arduboy-mini.csv', 'arduboyfxc.csv'];
+
+  function isMiniList() {
+    var file = (new URLSearchParams(window.location.search).get('file') || '').toLowerCase();
+    return MINI_LISTS.indexOf(file.split('/').pop()) !== -1;
+  }
+
+  function deviceFor(dataFile, saveFile) {
+    if (isMiniList()) return 'ArduboyMini';
+    return (dataFile || saveFile) ? 'ArduboyFX' : 'Arduboy';
+  }
+
   function buildInfo(item, hexFile, pngFile, dataFile, saveFile) {
     var binary = {
       title: item.name,
       filename: hexFile.name,
-      device: (dataFile || saveFile) ? 'ArduboyFX' : 'Arduboy'
+      device: deviceFor(dataFile, saveFile)
     };
     if (dataFile) binary.flashdata = dataFile.name;
     if (saveFile) binary.flashsave = saveFile.name;
