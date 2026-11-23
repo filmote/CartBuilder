@@ -34,10 +34,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.57
+// V2.58
 
 
     session_start();
+
+    require_once 'ArduboyPackage.php';
 
     #CSV indices
     const ID_LIST = 0;
@@ -126,16 +128,21 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     function LoadHexFileData($filename)
     {
-      global $blankprogram;
       if (!is_file($filename)) return false;
-      if ($file = fopen($filename, "r"))
+      $text = file_get_contents($filename);
+      if ($text === false) return false;
+      return ParseHexData($text);
+    }
+
+    function ParseHexData($text)
+    {
+      global $blankprogram;
       {
         $bytes = $blankprogram;
         $flash_end = 0;
-        while(!feof($file))
+        foreach (preg_split('/\r\n|\n|\r/', $text) as $rcd)
         {
-          $rcd = fgets($file);
-          if ($rcd !== false && $rcd[0] == ":")
+          if ($rcd !== "" && $rcd[0] == ":")
           {
             $rcd = @pack("H*",substr($rcd,1));
             $rcd_len  = ord($rcd[0]);
@@ -162,7 +169,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         $flash_end = ($flash_end + 255) & 0xFF00;
         return substr($bytes, 0, $flash_end);
       }
-      else return false;
+    }
+
+    function PadDataBytes($bytes)
+    {
+      if ($bytes === '') return '';
+      return $bytes . str_repeat(chr(0xFF), (256 - strlen($bytes) % 256) % 256);
+    }
+
+    function PadSaveBytes($bytes)
+    {
+      if ($bytes === '') return '';
+      return $bytes . str_repeat(chr(0xFF), (4096 - strlen($bytes) % 4096) % 4096);
     }
 
     function LoadDataFile($filename)
@@ -171,7 +189,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       $bytes = file_get_contents($filename);
       if (is_string($bytes))
       {
-        return $bytes . str_repeat(chr(0xFF), (256 - strlen($bytes) % 256) % 256);
+        return PadDataBytes($bytes);
       }
       return false;
     }
@@ -182,7 +200,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       $bytes = file_get_contents($filename);
       if (is_string($bytes))
       {
-        return $bytes . str_repeat(chr(0xFF), (4096 - strlen($bytes) % 4096) % 4096);
+        return PadSaveBytes($bytes);
       }
       return false;
     }
@@ -269,7 +287,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       return true;
     }
 
-    function CreateFlashImage($csv)
+    function CreateFlashImage($csv, $device = 'ArduboyFX')
     {
       {
         $binfile = "";
@@ -304,15 +322,30 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
              }
              $datafile = '';
           }
+          elseif (arduboy_is_package($row[ID_HEXFILE]))
+          {
+            # A complete .arduboy package: take the hex, data and save from inside it
+            $package = arduboy_load(FixPath($row[ID_HEXFILE]), $device);
+            if (!is_array($package)) BuildFailed('<p>' . htmlspecialchars($package) . '</p>');
+            $datafile = PadDataBytes($package['data']);
+          }
           else
           {
             $datafile = LoadDataFile(FixPath($row[ID_DATAFILE]));
           }
           $titlesize = strlen($title);
           $datasize = strlen($datafile);
-          $program = LoadHexFileData(FixPath($row[ID_HEXFILE]));
+          if ((int)$row[ID_LIST] != 0 && arduboy_is_package($row[ID_HEXFILE]))
+          {
+            $program = ParseHexData($package['hex']);
+            $savefile = PadSaveBytes($package['save']);
+          }
+          else
+          {
+            $program = LoadHexFileData(FixPath($row[ID_HEXFILE]));
+            $savefile = LoadSaveFile(FixPath($row[ID_SAVEFILE]));
+          }
           $programsize = strlen($program);
-          $savefile = LoadSaveFile(FixPath($row[ID_SAVEFILE]));
           $savesize = strlen($savefile);
           $id = hash("sha256" , $program . $datafile, true);
           $programpage = $currentpage + 5;
@@ -445,7 +478,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     if ($_POST["mode"] == "bin") {
         set_time_limit(0);
         $csv = explode("<eol/>", $_POST["output"]);
-        CreateFlashImage($csv);
+        # Which binary to take from any .arduboy packages in the cart
+        $device = (isset($_POST["device"]) && $_POST["device"] === 'ArduboyMini') ? 'ArduboyMini' : 'ArduboyFX';
+        CreateFlashImage($csv, $device);
     }
 
 

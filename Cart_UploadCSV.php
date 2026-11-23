@@ -67,7 +67,7 @@ function badFile($filename, $ext)
   $pathlen = strlen($path);
   $filename = str_replace("\\", "/", $filename);
   $filepath = substr(realpath($filename), 0, $pathlen);
-  $result = $filepath != $path || strtolower(substr($filename,-4)) != $ext || !is_file($filename);
+  $result = $filepath != $path || strtolower(substr($filename,-strlen($ext))) != $ext || !is_file($filename);
   return $result;
 }
 
@@ -83,7 +83,7 @@ else {
         if (count($row) == 1 && $row[ID_LIST] == "") continue; #ignore blank lines
         while (count($row) < ID_MAX) $row[] = "";
         if (badfile($row[ID_TITLESCREEN], ".png") ||
-           (badFile($row[ID_HEXFILE] , ".hex" ))  ||
+           (badFile($row[ID_HEXFILE] , ".hex" ) && badFile($row[ID_HEXFILE], ".arduboy"))  ||   # hex, or a complete .arduboy package
            (badFile($row[ID_DATAFILE], ".bin" ))  ||
            (badFile($row[ID_SAVEFILE], ".bin" ))  ) {
                 echo "Invalid File Check filenames at line " . $row[ID_HEXFILE] . ((int)key($csv) + 1);

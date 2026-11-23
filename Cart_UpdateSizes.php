@@ -74,6 +74,7 @@
 session_start();
 
 require_once 'ReadCreds.php';
+require_once 'ArduboyPackage.php';
 
 $hostname     = '';
 $username     = '';
@@ -91,10 +92,10 @@ if (!$db_result = mysqli_select_db($connection_result, $databasename)) {
 }
 
 $id = $_GET["id"];
-$query = "SELECT distinct ti.ID, ti.Title, bu.Hex, bu.Data, bu.Save, ti.size FROM Titles ti inner join Builds bu on ti.ID = bu.ID where bu.PlatformID in (1,4)";
+$query = "SELECT distinct ti.ID, ti.Title, case when coalesce(ti.ArduboyFile, '') <> '' then '' else bu.Hex end, case when coalesce(ti.ArduboyFile, '') <> '' then '' else bu.Data end, case when coalesce(ti.ArduboyFile, '') <> '' then '' else bu.Save end, ti.size, coalesce(ti.ArduboyFile, '') FROM Titles ti inner join Builds bu on ti.ID = bu.ID where bu.PlatformID in (1,4)";
 
 if ($id != "All") { 
-    $query = $query . " and ti.ID = ". $id;
+    $query = $query . " and ti.ID = ". (int)$id;
 }
 
 $export = mysqli_query ( $connection_result, $query ) or die ( "Sql error : " . mysqli_error($connection_result));
@@ -112,12 +113,30 @@ while( $row = mysqli_fetch_row( $export ) )
         $dataPath = $row[3];
         $savePath = $row[4];
 
-        $program = LoadHexFileData($binPath);
+        $arduboyPath = $row[6];
+
+        if ($arduboyPath != "") {
+            // Complete .arduboy upload: size the FX binary inside it
+            $package = arduboy_load($arduboyPath, 'ArduboyFX');
+            if (!is_array($package)) {
+                echo htmlspecialchars($title . ": " . $package) . "<br/>";
+                continue;
+            }
+            $tmpHex = tempnam(sys_get_temp_dir(), 'hex');
+            file_put_contents($tmpHex, $package['hex']);
+            $program = LoadHexFileData($tmpHex);
+            unlink($tmpHex);
+            $datasize = $package['data'] === '' ? 0 : strlen($package['data']) + (256 - strlen($package['data']) % 256) % 256;
+            $savesize = $package['save'] === '' ? 0 : strlen($package['save']) + (4096 - strlen($package['save']) % 4096) % 4096;
+        }
+        else {
+            $program = LoadHexFileData($binPath);
+            $datafile = LoadDataFile($dataPath);
+            $datasize = strlen($datafile);
+            $savefile = LoadSaveFile($savePath);
+            $savesize = strlen($savefile);
+        }
         $programsize = strlen($program);
-        $datafile = LoadDataFile($dataPath);
-        $datasize = strlen($datafile);
-        $savefile = LoadSaveFile($savePath);
-        $savesize = strlen($savefile);
 
         echo $title;
 

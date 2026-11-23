@@ -19,6 +19,16 @@ if (!$db_result = mysqli_select_db($connection_result, $databasename)) {
   	die('Error Selecting the MySQL Database: ' . mysqli_error($connection_result));
 }
 
+// The list is a plain ';' separated file with one game per line and no quoting, so a value must
+// not contain a line break, a ';' or a '"' (descriptions taken from .arduboy files often do).
+// Line breaks become <br/>, matching how existing descriptions mark them.
+function cleanListValue($value) {
+    $value = str_replace( array("\r\n", "\r", "\n"), "<br/>", $value );
+    $value = str_replace( ';', ',', $value );
+    $value = str_replace( '"', "'", $value );
+    return $value;
+}
+
 $listId = (int)$_GET['listId'];
 $filename = (int)$_GET['filename'];
 
@@ -38,8 +48,7 @@ while( $row = mysqli_fetch_row( $export ) )
           }
           else
           {
-              $value = str_replace( '"' , '""' , $value );
-              $value = $value .";";
+              $value = cleanListValue( $value ) . ";";
           }
           $line .= $value;
       }

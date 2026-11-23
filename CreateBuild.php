@@ -74,13 +74,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $isAjax = isset($_POST["ajax"]);
     $errors = array();
 
+    // Titles with a complete .arduboy only need an image: hex / data / save come from the package.
+    $titleArduboy = "";
+    $lookup = $conn->prepare("SELECT coalesce(ArduboyFile, '') FROM Titles WHERE ID = ?");
+    $titleIdLookup = (int)$title;
+    $lookup->bind_param("i", $titleIdLookup);
+    $lookup->execute();
+    $lookup->bind_result($titleArduboy);
+    $lookup->fetch();
+    $lookup->close();
+
+    $pngFileName = $hexFileName = $bin1FileName = $bin2FileName = "";
     if (!in_array($directory, $directories, true)) {
         $errors[] = "Invalid directory.";
     } else {
         $pngFileName  = handleUpload("png_file",  "png", $directory, true,  $errors);
-        $hexFileName  = handleUpload("hex_file",  "hex", $directory, true,  $errors);
-        $bin1FileName = handleUpload("bin1_file", "bin", $directory, false, $errors);
-        $bin2FileName = handleUpload("bin2_file", "bin", $directory, false, $errors);
+        if ($titleArduboy == "") {
+            $hexFileName  = handleUpload("hex_file",  "hex", $directory, true,  $errors);
+            $bin1FileName = handleUpload("bin1_file", "bin", $directory, false, $errors);
+            $bin2FileName = handleUpload("bin2_file", "bin", $directory, false, $errors);
+        }
     }
 
     if (count($errors) == 0) {
@@ -122,7 +135,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <title>Create Builds</title>
     <script src="jszip.min.js"></script>
-    <script src="ArduboyPending.js?v=<?php echo @filemtime(__DIR__ . '/ArduboyPending.js'); ?>"></script>
     <script>
         function validateForm() {
             var pngFile = document.getElementById("png_file").value.toLowerCase();
@@ -136,8 +148,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 return false;
             }
 
-            // Check HEX file
-            if (!hexFile.endsWith(".hex")) {
+            // Check HEX file (not needed when the title has a complete .arduboy)
+            var usesArduboy = document.getElementById("hex_row").style.display == "none";
+            if (!usesArduboy && !hexFile.endsWith(".hex")) {
                 alert("Only HEX files are allowed for HEX file.");
                 return false;
             }
@@ -168,30 +181,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <table border="0" style="border-spacing: 5px; vertical-align: top;">
 
     <tr><td>
-    <label for="arduboyFile">Load from .arduboy:</label>
-    </td><td>
-    <input type="file" id="arduboyFile" accept=".arduboy,.zip">
-    <div id="arduboyStatus" style="font-size: 12px; color: #666;"></div>
-    </td></tr>
-    
-    <tr><td>
     <label for="dropdown">Title:</label>
     </td><td>
     <select name="titleDropDown" id="titleDropDown" required>
         <?php
         // Fetch values from the second table for the dropdown
-        $lookupQuery = "SELECT ID, Title FROM Titles order by Title";
+        $lookupQuery = "SELECT ID, Title, coalesce(ArduboyFile, '') as ArduboyFile FROM Titles order by Title";
         $result = $conn->query($lookupQuery);
 
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
                 $selected = ($title == $row['ID'] ? 'selected' : '');
-                echo "<option value='" . $row["ID"] . "' $selected>" . htmlspecialchars($row["Title"]) ."</option>";
+                echo "<option value='" . $row["ID"] . "' data-arduboy='" . htmlspecialchars($row["ArduboyFile"], ENT_QUOTES) . "' $selected>" . htmlspecialchars($row["Title"]) ."</option>";
             }
         }
 
         ?>
     </select><br>
+    <div id="arduboyStatus" style="font-size: 12px; color: #666; max-width: 480px;"></div>
     </td></tr>
 
     <tr><td>
@@ -236,19 +243,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <input type="file" name="png_file" id="png_file" accept=".png" required><br>
     </td></tr>
 
-    <tr><td>
+    <tr id="hex_row"><td>
     <label for="hex_file">Upload HEX File (Mandatory):</label>
     </td><td>
     <input type="file" name="hex_file" id="hex_file" accept=".hex" required><br>
     </td></tr>
 
-    <tr><td>
+    <tr id="bin1_row"><td>
     <label for="bin1_file">Upload data BIN File (Optional):</label>
     </td><td>
     <input type="file" name="bin1_file" id="bin1_file" accept=".bin"><br>
     </td></tr>
 
-    <tr><td>
+    <tr id="bin2_row"><td>
     <label for="bin2_file">Upload save BIN File (Optional):</label>
     </td><td>
     <input type="file" name="bin2_file" id="bin2_file" accept=".bin"><br>
@@ -275,17 +282,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </form>
 
 <script>
-// ---- Load a .arduboy file and fill in the build(s) ----
-// info.json can hold several binaries (e.g. an ArduboyFX and an ArduboyMini hex). The first one is
-// shown in the form; any others are inserted as extra builds when the form is submitted. The
-// data / save .bin files are shared between devices, so a binary without its own uses the other's.
+// ---- Titles with a complete .arduboy ----
+// The package was uploaded on Create Title and is kept intact, so builds only need an image.
+// Its info.json can name several devices (e.g. ArduboyFX and ArduboyMini): one build is set up per
+// device. The first is shown in the form; the others are inserted too when the form is submitted.
 (function () {
   var PLATFORM_FOR_DEVICE = { 'arduboy': '1', 'arduboyfx': '1', 'arduboymini': '4' };   // Platforms.ID
-  var titleFromUrl = <?php echo json_encode(isset($_GET['titleId']) ? $_GET['titleId'] : ''); ?>;
 
   var form = document.getElementById('buildForm');
+  var titleSelect = document.getElementById('titleDropDown');
   var status = document.getElementById('arduboyStatus');
   var extraBuilds = [];      // builds beyond the one shown in the form
+  var loadToken = 0;         // ignores slow loads for a title that is no longer selected
 
   function fileList(file) {
     var dt = new DataTransfer();
@@ -295,15 +303,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   function findEntry(zip, name) {
     if (!name) return null;
-    return zip.file(name) ||
-           zip.file(new RegExp('(^|/)' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'))
-              .filter(function (f) { return f.name.indexOf('__MACOSX') !== 0; })[0] || null;
+    var exact = zip.file(name);
+    if (exact) return exact;
+    var base = name.split('/').pop().toLowerCase();
+    return zip.filter(function (path) {
+      return path.indexOf('__MACOSX') !== 0 && path.split('/').pop().toLowerCase() === base;
+    })[0] || null;
   }
 
   async function toFile(zip, name) {
     var entry = findEntry(zip, name);
     if (!entry) return null;
-    return new File([await entry.async('blob')], name.split('/').pop());
+    return new File([await entry.async('blob')], name.split('/').pop(), { type: 'image/png' });
   }
 
   function firstOf(binaries, key) {
@@ -315,16 +326,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
   }
 
-  async function load(file, source) {
-    var zip = await JSZip.loadAsync(file);
-    var infoEntry = findEntry(zip, 'info.json');
-    if (!infoEntry) throw new Error('info.json not found in ' + file.name);
-    var info = JSON.parse(await infoEntry.async('string'));
-    var binaries = info.binaries || [];
-    if (binaries.length == 0) throw new Error('info.json has no binaries');
+  function showHexRows(show) {
+    ['hex_row', 'bin1_row', 'bin2_row'].forEach(function (id) {
+      document.getElementById(id).style.display = show ? '' : 'none';
+    });
+    document.getElementById('hex_file').required = show;
+    if (!show) ['hex_file', 'bin1_file', 'bin2_file'].forEach(function (id) { document.getElementById(id).value = ''; });
+  }
 
-    var sharedData  = firstOf(binaries, 'flashdata');
-    var sharedSave  = firstOf(binaries, 'flashsave');
+  async function loadPackage(path, token) {
+    var res = await fetch(path, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Could not fetch ' + path + ' (HTTP ' + res.status + ')');
+    var zip = await JSZip.loadAsync(await res.arrayBuffer());
+    if (token !== loadToken) return;
+
+    var infoEntry = findEntry(zip, 'info.json');
+    if (!infoEntry) throw new Error('info.json not found in ' + path);
+    var info = JSON.parse((await infoEntry.async('string')).replace(/^\uFEFF/, ''));
+    var binaries = info.binaries || [];
     var sharedImage = firstOf(binaries, 'cartimage') ||
                       (info.screenshots && info.screenshots[0] && info.screenshots[0].filename) || '';
 
@@ -333,73 +352,55 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       var b = binaries[i];
       var device = b.device || 'ArduboyFX';
       var platformId = PLATFORM_FOR_DEVICE[device.toLowerCase()];
-      if (!platformId)                { skipped.push(device + ' (unknown device)'); continue; }
-      if (seenPlatforms[platformId])  { skipped.push(device + ' (platform already used by ' + seenPlatforms[platformId] + ')'); continue; }
-      if (!b.filename)                { skipped.push(device + ' (no hex file named)'); continue; }
-
-      var build = {
-        device: device,
-        platformId: platformId,
-        hex:  await toFile(zip, b.filename),
-        png:  await toFile(zip, b.cartimage || sharedImage),
-        data: await toFile(zip, b.flashdata || sharedData),
-        save: await toFile(zip, b.flashsave || sharedSave)
-      };
-      if (!build.hex) { skipped.push(device + ' (' + b.filename + ' missing from file)'); continue; }
-      if (!build.png) { skipped.push(device + ' (no png in file)'); continue; }
-      if (builds.some(function (x) { return x.hex.name.toLowerCase() == build.hex.name.toLowerCase(); })) {
-        // Both would be saved to the same path in the directory and one would overwrite the other
-        skipped.push(device + ' (hex ' + build.hex.name + ' has the same name as another build)'); continue;
-      }
+      if (!platformId)               { skipped.push(device + ' (unknown device)'); continue; }
+      if (seenPlatforms[platformId]) { skipped.push(device + ' (platform already used by ' + seenPlatforms[platformId] + ')'); continue; }
+      var png = await toFile(zip, b.cartimage || sharedImage);
       seenPlatforms[platformId] = device;
-      builds.push(build);
+      builds.push({ device: device, platformId: platformId, png: png });
     }
-    if (builds.length == 0) throw new Error('No usable builds found. ' + skipped.join('; '));
+    if (token !== loadToken) return;
+    if (builds.length == 0) throw new Error('No usable devices in ' + path + '. ' + skipped.join('; '));
 
-    // Show the first build in the form
+    // Show the first build in the form; images go in the same directory as the package
     var first = builds[0];
     document.getElementById('platformDropDown').value = first.platformId;
-    document.getElementById('directoryDropDown').value = 'Action';
-    document.getElementById('png_file').files  = fileList(first.png);
-    document.getElementById('hex_file').files  = fileList(first.hex);
-    document.getElementById('bin1_file').files = fileList(first.data);
-    document.getElementById('bin2_file').files = fileList(first.save);
+    document.getElementById('directoryDropDown').value = path.split('/')[0] || 'Action';
+    document.getElementById('png_file').files = fileList(first.png);
+    extraBuilds = builds.slice(1).filter(function (bd) { return bd.png; });
 
-    // If we didn't arrive from CreateTitle, try to pick the title by name
-    var wanted = (info.title || binaries[0].title || '').trim().toLowerCase();
-    if (!titleFromUrl && wanted) {
-      var opts = document.getElementById('titleDropDown').options;
-      for (var j = 0; j < opts.length; j++) {
-        if (opts[j].text.trim().toLowerCase() == wanted) { opts[j].selected = true; break; }
-      }
-    }
-
-    extraBuilds = builds.slice(1);
-
-    var html = 'Loaded ' + escapeHtml(file.name) + (source ? ' ' + escapeHtml(source) : '') + ' - ' + builds.length + ' build' + (builds.length > 1 ? 's' : '') + ' will be inserted:<br>';
+    var html = 'Using ' + escapeHtml(path) + ' - no hex or bin files needed. ' + builds.length + ' build' + (builds.length > 1 ? 's' : '') + ' will be inserted:<br>';
     builds.forEach(function (bd, k) {
-      html += '&bull; ' + escapeHtml(bd.device) + ': ' + escapeHtml(bd.hex.name) +
-              (bd.data ? ', ' + escapeHtml(bd.data.name) : '') + (bd.save ? ', ' + escapeHtml(bd.save.name) : '') +
+      html += '&bull; ' + escapeHtml(bd.device) + (bd.png ? ' with image ' + escapeHtml(bd.png.name) : ' - <span style="color:#b00">no image in the package, choose one below</span>') +
               (k == 0 ? ' (shown below)' : '') + '<br>';
     });
     if (skipped.length) html += '<span style="color:#b00">Skipped: ' + escapeHtml(skipped.join('; ')) + '</span><br>';
-    html += 'Please check the title and values before inserting.';
     status.innerHTML = html;
   }
 
-  document.getElementById('arduboyFile').addEventListener('change', async function () {
-    var file = this.files[0];
-    if (!file) return;
-    status.textContent = 'Reading...';
+  async function onTitleChange() {
+    var token = ++loadToken;
     extraBuilds = [];
+    var option = titleSelect.options[titleSelect.selectedIndex];
+    var path = option ? option.getAttribute('data-arduboy') : '';
+
+    if (!path) {
+      showHexRows(true);
+      status.textContent = '';
+      return;
+    }
+    showHexRows(false);
+    status.textContent = 'Reading ' + path + '...';
     try {
-      await load(file);
+      await loadPackage(path, token);
     } catch (err) {
       console.error(err);
-      status.textContent = '';
-      alert('Could not read .arduboy file: ' + err.message);
+      if (token !== loadToken) return;
+      status.innerHTML = '<span style="color:#b00">' + escapeHtml(err.message) + '</span><br>Choose the image yourself; no hex or bin files are needed.';
     }
-  });
+  }
+
+  titleSelect.addEventListener('change', onTitleChange);
+  onTitleChange();
 
   async function postBuild(formData) {
     formData.set('ajax', '1');
@@ -409,34 +410,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!result.ok) throw new Error(result.errors.join('\n'));
   }
 
-  // Arrived from CreateTitle.php with a .arduboy file? Load it straight away.
-  if (typeof ArduboyPending === 'undefined') {
-    status.innerHTML = '<span style="color:#b00">ArduboyPending.js did not load, so a .arduboy file from Create Title cannot be used. Has it been uploaded next to this page?</span>';
-  } else if (titleFromUrl) {
-    ArduboyPending.load(titleFromUrl).then(function (file) {
-      if (!file) return;
-      status.textContent = 'Reading...';
-      return load(file, '(from Create Title)');
-    }).catch(function (err) {
-      console.error(err);
-      status.textContent = '';
-      alert('Could not read the .arduboy file from Create Title: ' + err.message);
-    });
-  }
-
   // With a single build the normal form submit is used. With extra builds, send each one in turn.
-  // Either way the file handed over from CreateTitle is forgotten first, so it can't be inserted twice.
-  var resubmitting = false;
   form.addEventListener('submit', async function (ev) {
-    if (resubmitting || ev.defaultPrevented) return;
+    if (extraBuilds.length == 0 || ev.defaultPrevented) return;
     ev.preventDefault();
-    if (extraBuilds.length == 0) {
-      try { if (typeof ArduboyPending !== 'undefined') await ArduboyPending.clear(); } catch (e) { console.error(e); }
-      resubmitting = true;
-      form.requestSubmit(ev.submitter);       // keeps which button was pressed
-      return;
-    }
-    if (!validateForm()) return;
 
     var submitOnly = ev.submitter && ev.submitter.id == 'submitOnly';
     var buttons = form.querySelectorAll('input[type=submit]');
@@ -448,22 +425,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       await postBuild(new FormData(form));
       done++;
 
-      // Remaining builds: same title / directory, their own platform and files
+      // Remaining builds: same title / directory, their own platform and image
       for (var i = 0; i < extraBuilds.length; i++) {
         var bd = extraBuilds[i];
         var fd = new FormData(form);
         fd.set('platformDropDown', bd.platformId);
         fd.set('png_file', bd.png, bd.png.name);
-        fd.set('hex_file', bd.hex, bd.hex.name);
-        if (bd.data) fd.set('bin1_file', bd.data, bd.data.name); else fd.delete('bin1_file');
-        if (bd.save) fd.set('bin2_file', bd.save, bd.save.name); else fd.delete('bin2_file');
         await postBuild(fd);
         done++;
       }
 
-      try { if (typeof ArduboyPending !== 'undefined') await ArduboyPending.clear(); } catch (e) { console.error(e); }
-
-      var titleId   = document.getElementById('titleDropDown').value;
+      var titleId   = titleSelect.value;
       var platform  = document.getElementById('platformDropDown').value;
       var directory = document.getElementById('directoryDropDown').value;
       if (submitOnly) {

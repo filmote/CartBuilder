@@ -1,4 +1,4 @@
-//V2.57
+//V2.58
 
 // -- debug helper
 
@@ -245,6 +245,34 @@ async function handleSubmit(e) {
     if (qualFileName == "Unique Cart") {
         await flashFx(flashCartFile);
         handleReset();
+        return;
+    }
+
+
+    // A complete .arduboy package: take the hex, data and save from inside it ..
+
+    if (ArduboyPackage.isArduboy(qualFileName)) {
+        try {
+            const pkg = await ArduboyPackage.read(qualFileName, ArduboyPackage.currentDevice());
+            console.log("arduboy package detected, using " + pkg.binary.filename + " (" + (pkg.binary.device || "ArduboyFX") + ")");
+
+            if (!pkg.data && !pkg.save) {
+                await flashHex(pkg.hex);
+                return;
+            }
+            if (!pkg.data) {
+                console.log("Save File found, but no Data File. Aborting!");
+                alert("This game has a save file but no data file, so it cannot be uploaded.");
+                return;
+            }
+
+            let devData = padToMultiple(pkg.data, 256); //FX_PAGESIZE
+            if (pkg.save) devData = new Uint8Array([ ...devData, ...padToMultiple(pkg.save, 4096) ]);
+            await flashArduboy(pkg.hex, padDataToBlockSize(devData, FX_BLOCKSIZE));
+        } catch (err) {
+            console.error(err);
+            alert("Could not upload the .arduboy file: " + err.message);
+        }
         return;
     }
 

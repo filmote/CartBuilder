@@ -71,3 +71,1161 @@ Stack trace:
 [21-Mar-2026 23:31:01 UTC] PHP Parse error:  syntax error, unexpected identifier "Author" in /home12/blogging/public_html/cart/Books.php on line 90
 [21-Mar-2026 23:34:43 UTC] PHP Parse error:  syntax error, unexpected token "}" in /home12/blogging/public_html/cart/Books.php on line 93
 [21-Mar-2026 23:34:45 UTC] PHP Parse error:  syntax error, unexpected token "}" in /home12/blogging/public_html/cart/Books.php on line 93
+[21-Mar-2026 23:35:20 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[21-Mar-2026 23:35:25 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[21-Mar-2026 23:35:30 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[21-Mar-2026 23:36:06 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[21-Mar-2026 23:37:51 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[21-Mar-2026 23:38:15 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'blogging_books.Books' doesn't exist in /home12/blogging/public_html/cart/Books.php:95
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books.php(95): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books.php on line 95
+[22-Mar-2026 00:05:13 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 's The Bourne Legacy','Van Lustbader, Eric',2024)' at line 1 in /home12/blogging/public_html/cart/Books_Add.php:81
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books_Add.php(81): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books_Add.php on line 81
+[22-Mar-2026 00:46:19 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'Ondaatje, Michael-Warlight-2018' for key 'Author' in /home12/blogging/public_html/cart/Books_Add.php:81
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books_Add.php(81): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books_Add.php on line 81
+[24-Mar-2026 10:54:19 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[27-Mar-2026 06:47:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[27-Mar-2026 06:47:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[27-Mar-2026 06:47:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[27-Mar-2026 06:47:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[27-Mar-2026 06:47:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[27-Mar-2026 06:47:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[29-Mar-2026 01:20:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Mar-2026 01:20:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Mar-2026 01:20:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[29-Mar-2026 15:34:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Mar-2026 15:34:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Mar-2026 15:34:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[29-Mar-2026 15:35:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Mar-2026 15:35:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Mar-2026 15:35:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[29-Mar-2026 19:11:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Mar-2026 19:11:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Mar-2026 19:11:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[29-Mar-2026 20:59:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Mar-2026 20:59:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Mar-2026 20:59:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Apr-2026 13:14:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Apr-2026 13:14:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Apr-2026 13:14:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Apr-2026 20:10:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Apr-2026 20:10:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Apr-2026 20:10:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Apr-2026 05:58:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry '669-1' for key 'PRIMARY' in /home12/blogging/public_html/cart/CreateBuild.php:151
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateBuild.php(151): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateBuild.php on line 151
+[06-Apr-2026 05:58:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry '669-1' for key 'PRIMARY' in /home12/blogging/public_html/cart/CreateBuild.php:151
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateBuild.php(151): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateBuild.php on line 151
+[07-Apr-2026 04:52:51 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[07-Apr-2026 04:53:08 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[07-Apr-2026 04:53:16 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[07-Apr-2026 04:53:20 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[07-Apr-2026 04:53:31 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[07-Apr-2026 22:49:11 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Apr-2026 04:29:31 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Apr-2026 04:33:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Apr-2026 04:43:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Apr-2026 04:52:21 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Apr-2026 05:14:01 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 15:57:34 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 15:57:40 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 15:59:38 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 15:59:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 15:59:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'and SessionID = 'lshlurhat35a5fp4917v1saier'' at line 1 in /home12/blogging/public_html/cart/Cart_DecLikes.php:27
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(27): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 27
+[13-Apr-2026 15:59:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 16:00:04 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 16:00:43 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 16:00:48 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 16:01:48 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Apr-2026 17:12:53 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Apr-2026 05:43:36 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[18-Apr-2026 06:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 06:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 06:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 21:23:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 21:23:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 21:23:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:07:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:07:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:07:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:07:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:07:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:07:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:07:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:07:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:07:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:07:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:07:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:07:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:08:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:08:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:08:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Apr-2026 22:22:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Apr-2026 22:22:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Apr-2026 22:22:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[21-Apr-2026 13:19:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[21-Apr-2026 13:19:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[21-Apr-2026 13:19:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-Apr-2026 04:22:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-Apr-2026 04:22:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-Apr-2026 04:22:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-Apr-2026 15:08:10 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Apr-2026 15:08:45 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Apr-2026 15:33:00 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Apr-2026 15:33:19 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Apr-2026 03:02:56 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[25-Apr-2026 04:00:13 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[25-Apr-2026 23:00:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[25-Apr-2026 23:00:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[25-Apr-2026 23:00:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[26-Apr-2026 10:00:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[26-Apr-2026 10:00:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[26-Apr-2026 10:00:19 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[26-Apr-2026 10:58:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 10:59:13 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 10:59:28 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 10:59:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 10:59:59 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:00:25 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:01:09 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:04:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:04:37 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:04:50 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:05:09 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:05:26 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:05:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 11:05:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Apr-2026 13:16:38 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[27-Apr-2026 12:40:09 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[27-Apr-2026 12:45:59 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[28-Apr-2026 18:33:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[28-Apr-2026 18:33:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[30-Apr-2026 14:41:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-Apr-2026 14:41:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-Apr-2026 14:41:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-Apr-2026 15:09:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-Apr-2026 15:09:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-Apr-2026 15:09:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-Apr-2026 15:18:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-Apr-2026 15:18:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-Apr-2026 15:18:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-May-2026 13:41:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-May-2026 13:41:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-May-2026 13:41:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-May-2026 13:41:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-May-2026 13:41:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-May-2026 13:41:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-May-2026 13:49:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-May-2026 13:49:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-May-2026 13:49:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-May-2026 21:41:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-May-2026 21:41:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-May-2026 21:41:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-May-2026 21:41:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-May-2026 21:41:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-May-2026 21:41:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-May-2026 21:41:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-May-2026 21:41:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-May-2026 21:41:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[03-May-2026 12:08:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[03-May-2026 12:08:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[03-May-2026 12:08:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[03-May-2026 18:08:29 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[03-May-2026 18:09:33 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[03-May-2026 18:12:48 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[03-May-2026 18:13:16 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[03-May-2026 18:15:26 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[03-May-2026 18:16:06 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'and SessionID = 'b88tv9os2thvm3ibs3dnf9cn3d'' at line 1 in /home12/blogging/public_html/cart/Cart_DecLikes.php:27
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(27): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 27
+[03-May-2026 18:16:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'and SessionID = 'b88tv9os2thvm3ibs3dnf9cn3d'' at line 1 in /home12/blogging/public_html/cart/Cart_DecLikes.php:27
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(27): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 27
+[03-May-2026 18:16:25 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 02:08:16 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 02:08:32 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 02:08:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 02:10:52 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 02:13:10 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-May-2026 04:16:37 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-May-2026 04:16:37 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-May-2026 04:16:37 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-May-2026 13:01:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-May-2026 13:01:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-May-2026 13:01:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-May-2026 13:01:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-May-2026 13:01:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-May-2026 13:01:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-May-2026 23:00:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-May-2026 23:00:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-May-2026 23:00:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-May-2026 04:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-May-2026 04:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-May-2026 04:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-May-2026 16:24:14 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-May-2026 16:24:14 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-May-2026 16:24:14 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-May-2026 20:36:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-May-2026 20:36:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-May-2026 20:36:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-May-2026 23:30:28 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[07-May-2026 04:47:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[07-May-2026 04:47:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[07-May-2026 04:47:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[08-May-2026 01:12:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-May-2026 01:12:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-May-2026 01:12:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-May-2026 07:53:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-May-2026 07:53:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-May-2026 07:53:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[10-May-2026 09:09:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[10-May-2026 09:09:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[10-May-2026 09:09:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[10-May-2026 09:10:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[10-May-2026 09:10:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[10-May-2026 09:10:29 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[10-May-2026 11:04:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[10-May-2026 11:04:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[10-May-2026 11:04:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[14-May-2026 17:16:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[14-May-2026 17:16:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[14-May-2026 17:16:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-May-2026 13:52:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-May-2026 13:52:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-May-2026 13:52:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-May-2026 13:52:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-May-2026 13:52:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-May-2026 13:52:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-May-2026 13:58:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-May-2026 13:58:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-May-2026 13:58:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-May-2026 22:46:10 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[20-May-2026 22:49:38 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[22-May-2026 13:44:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-May-2026 13:44:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-May-2026 13:44:07 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-May-2026 13:45:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-May-2026 13:45:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-May-2026 13:45:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-May-2026 13:51:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-May-2026 13:51:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-May-2026 13:51:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-May-2026 14:09:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-May-2026 14:09:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-May-2026 14:09:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[23-May-2026 10:52:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[23-May-2026 10:52:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[23-May-2026 10:52:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 12:14:48 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 12:14:48 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 12:14:48 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 12:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 12:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 12:14:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 13:05:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 13:05:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 13:05:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 13:05:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 13:05:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 13:05:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 13:10:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 13:10:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 13:10:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:06:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:06:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:06:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:06:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:07:52 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:08:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:08:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:08:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 14:28:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 14:28:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 14:28:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-May-2026 16:21:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-May-2026 16:21:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-May-2026 16:21:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-Jun-2026 22:06:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-Jun-2026 22:06:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-Jun-2026 22:06:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jun-2026 03:26:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jun-2026 03:26:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jun-2026 03:26:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jun-2026 18:52:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jun-2026 18:52:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jun-2026 18:52:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jun-2026 23:00:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jun-2026 23:00:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jun-2026 23:00:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 07:37:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 07:37:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 07:37:12 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 07:37:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 07:37:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 07:37:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 07:37:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 07:37:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 07:37:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 07:37:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 07:37:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 07:37:21 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:17:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:17:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:17:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:17:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:17:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:17:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:17:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:17:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:17:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:17:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:17:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:17:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:18:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:18:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:18:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:18:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:18:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:18:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:19:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:19:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:19:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jun-2026 08:19:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jun-2026 08:19:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jun-2026 08:19:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Jun-2026 04:05:11 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[07-Jun-2026 02:58:19 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'em up game inspired by Parodius for the Arduboy!', 0)' at line 1 in /home12/blogging/public_html/cart/CreateTitle.php:75
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateTitle.php(75): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 75
+[07-Jun-2026 08:17:16 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[07-Jun-2026 15:50:39 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[09-Jun-2026 15:13:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-Jun-2026 15:13:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-Jun-2026 15:13:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Jun-2026 15:13:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-Jun-2026 15:13:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-Jun-2026 15:13:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Jun-2026 15:13:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-Jun-2026 15:13:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-Jun-2026 15:13:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Jun-2026 15:13:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-Jun-2026 15:13:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-Jun-2026 15:13:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Jun-2026 15:15:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[09-Jun-2026 15:15:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[09-Jun-2026 15:15:44 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[11-Jun-2026 20:05:48 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[14-Jun-2026 02:57:35 UTC] PHP Warning:  Undefined array key "id" in /home12/blogging/public_html/cart/Cart_UpdateSizes.php on line 93
+[14-Jun-2026 02:57:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home12/blogging/public_html/cart/Cart_UpdateSizes.php:100
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_UpdateSizes.php(100): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_UpdateSizes.php on line 100
+[14-Jun-2026 02:57:36 UTC] PHP Warning:  Undefined array key "id" in /home12/blogging/public_html/cart/Cart_UpdateSizes.php on line 93
+[14-Jun-2026 02:57:36 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home12/blogging/public_html/cart/Cart_UpdateSizes.php:100
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_UpdateSizes.php(100): mysqli_query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_UpdateSizes.php on line 100
+[17-Jun-2026 12:16:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:16:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:16:51 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:16:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:16:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:16:56 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:16:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:16:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:16:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:17:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:17:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:17:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:22:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:22:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:22:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:22:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:22:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:22:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:22:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:22:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:22:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 12:22:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[17-Jun-2026 12:22:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[17-Jun-2026 12:22:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Jun-2026 21:42:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[17-Jun-2026 21:42:46 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[17-Jun-2026 21:42:52 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[17-Jun-2026 21:42:58 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[17-Jun-2026 21:43:01 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[17-Jun-2026 21:43:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[20-Jun-2026 14:47:40 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Jun-2026 14:47:40 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Jun-2026 14:47:40 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Jun-2026 23:16:18 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[26-Jun-2026 20:47:40 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[29-Jun-2026 21:34:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[29-Jun-2026 21:34:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[29-Jun-2026 21:34:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[30-Jun-2026 14:04:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[30-Jun-2026 14:04:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[30-Jun-2026 14:04:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jul-2026 10:00:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jul-2026 10:00:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jul-2026 10:00:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jul-2026 11:14:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jul-2026 11:14:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jul-2026 11:14:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[02-Jul-2026 11:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[02-Jul-2026 11:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[02-Jul-2026 11:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[04-Jul-2026 17:13:53 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Jul-2026 17:30:45 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Jul-2026 17:32:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[04-Jul-2026 17:32:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[04-Jul-2026 17:32:03 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[05-Jul-2026 13:08:53 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[06-Jul-2026 13:55:01 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[08-Jul-2026 10:35:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-Jul-2026 10:35:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-Jul-2026 10:35:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Jul-2026 04:28:25 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[10-Jul-2026 00:49:05 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[12-Jul-2026 00:08:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 00:08:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 00:08:55 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 00:19:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 00:19:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 00:19:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 00:33:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 00:33:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 00:33:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 02:36:02 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Jul-2026 02:38:13 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Jul-2026 02:38:16 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Jul-2026 06:00:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 06:00:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 06:00:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 06:53:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 07:10:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Jul-2026 07:11:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[13-Jul-2026 00:52:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Jul-2026 00:56:55 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Jul-2026 00:57:27 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[13-Jul-2026 02:17:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[13-Jul-2026 02:17:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[13-Jul-2026 02:17:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[13-Jul-2026 02:19:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[13-Jul-2026 02:19:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[13-Jul-2026 02:19:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[14-Jul-2026 05:01:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[14-Jul-2026 05:01:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[14-Jul-2026 05:01:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Jul-2026 17:57:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Jul-2026 17:57:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Jul-2026 17:57:32 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[21-Jul-2026 02:11:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[21-Jul-2026 06:30:58 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Jul-2026 02:35:56 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[23-Jul-2026 02:35:59 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[23-Jul-2026 21:58:08 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[23-Jul-2026 21:59:24 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Jul-2026 22:00:08 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Jul-2026 22:01:55 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Jul-2026 22:02:08 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[23-Jul-2026 22:28:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[25-Jul-2026 15:10:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[27-Jul-2026 09:39:56 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[27-Jul-2026 09:39:58 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[27-Jul-2026 22:27:29 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[27-Jul-2026 22:35:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[28-Jul-2026 23:30:31 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[29-Jul-2026 15:39:58 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[01-Aug-2026 00:44:24 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[06-Aug-2026 01:02:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Aug-2026 01:02:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Aug-2026 01:02:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Aug-2026 01:05:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Aug-2026 01:05:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Aug-2026 01:05:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Aug-2026 07:38:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Aug-2026 07:38:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Aug-2026 07:38:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Aug-2026 18:45:05 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Aug-2026 18:45:05 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Aug-2026 18:45:05 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[07-Aug-2026 21:39:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[07-Aug-2026 21:39:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[07-Aug-2026 21:39:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Aug-2026 02:20:50 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[09-Aug-2026 02:21:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Aug-2026 18:52:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[12-Aug-2026 18:52:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[12-Aug-2026 18:52:42 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[13-Aug-2026 17:51:57 UTC] PHP Fatal error:  Uncaught TypeError: imagesx(): Argument #1 ($image) must be of type GdImage, bool given in /home12/blogging/public_html/cart/Cart_UploadHEX.php:86
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_UploadHEX.php(86): imagesx()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 86
+[14-Aug-2026 03:44:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[14-Aug-2026 03:44:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[14-Aug-2026 03:44:58 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[14-Aug-2026 11:51:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[14-Aug-2026 11:51:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[14-Aug-2026 11:51:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[14-Aug-2026 11:52:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[14-Aug-2026 11:52:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[14-Aug-2026 11:52:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[14-Aug-2026 23:39:01 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 04:11:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 07:41:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 07:42:35 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 07:42:45 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 07:44:21 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 07:44:32 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 10:38:10 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Aug-2026 10:38:10 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Aug-2026 10:38:10 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Aug-2026 10:42:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Aug-2026 10:42:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Aug-2026 10:42:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Aug-2026 10:43:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Aug-2026 10:43:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Aug-2026 10:43:54 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Aug-2026 19:12:31 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 19:13:51 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 19:14:01 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 19:14:09 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 19:15:53 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Aug-2026 19:22:55 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[16-Aug-2026 16:55:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Aug-2026 16:55:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Aug-2026 16:55:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Aug-2026 17:03:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Aug-2026 17:03:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Aug-2026 17:03:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Aug-2026 17:04:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Aug-2026 17:04:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Aug-2026 17:04:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Aug-2026 17:04:18 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Aug-2026 17:04:18 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Aug-2026 17:04:18 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[17-Aug-2026 22:47:42 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:47:48 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:47:48 UTC] PHP Warning:  Undefined array key "listId" in /home12/blogging/public_html/cart/Cart_GetList.php on line 22
+[17-Aug-2026 22:47:53 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:47:54 UTC] PHP Warning:  Undefined array key "listId" in /home12/blogging/public_html/cart/Cart_GetList.php on line 22
+[17-Aug-2026 22:47:54 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:00 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:11 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:26 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:33 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:39 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:45 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:51 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:48:57 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:49:04 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:49:10 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:49:16 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:49:22 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[17-Aug-2026 22:50:31 UTC] PHP Warning:  Undefined array key "listId" in /home12/blogging/public_html/cart/Cart_GetList.php on line 22
+[18-Aug-2026 18:35:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Aug-2026 18:35:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Aug-2026 18:35:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Aug-2026 18:41:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Aug-2026 18:41:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Aug-2026 18:41:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Aug-2026 18:41:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Aug-2026 18:41:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Aug-2026 18:41:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-Aug-2026 11:59:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Aug-2026 15:01:35 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Aug-2026 18:02:11 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Aug-2026 19:05:09 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[26-Aug-2026 19:05:19 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[02-Sep-2026 07:58:52 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[02-Sep-2026 18:24:28 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[02-Sep-2026 18:25:55 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[02-Sep-2026 18:27:30 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Sep-2026 05:25:20 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Sep-2026 05:39:30 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Sep-2026 05:39:49 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Sep-2026 21:44:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[05-Sep-2026 09:13:51 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[05-Sep-2026 09:15:27 UTC] PHP Warning:  Undefined array key "filename" in /home12/blogging/public_html/cart/Cart_GetList.php on line 23
+[06-Sep-2026 00:34:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Sep-2026 00:34:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Sep-2026 00:34:08 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Sep-2026 00:37:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Sep-2026 00:37:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Sep-2026 00:37:31 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Sep-2026 01:02:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Sep-2026 01:02:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Sep-2026 01:02:16 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Sep-2026 01:34:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Sep-2026 01:34:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Sep-2026 01:34:59 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[07-Sep-2026 11:35:18 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[10-Sep-2026 12:09:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[10-Sep-2026 12:09:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[10-Sep-2026 12:09:13 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Sep-2026 06:09:54 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[13-Sep-2026 01:18:43 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Sep-2026 07:20:08 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[15-Sep-2026 07:21:28 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[16-Sep-2026 03:13:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Sep-2026 03:13:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Sep-2026 03:13:35 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Sep-2026 09:53:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Sep-2026 09:53:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Sep-2026 09:53:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Sep-2026 06:06:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Sep-2026 06:15:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Sep-2026 06:15:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Sep-2026 06:15:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[19-Sep-2026 02:13:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[19-Sep-2026 02:13:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[19-Sep-2026 02:13:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 42
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 42
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 43
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 43
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 44
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 44
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 45
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 45
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 47
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 47
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 48
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 48
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 49
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 49
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 50
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 50
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 52
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 52
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 53
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 53
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 54
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 54
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 55
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 55
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 57
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 57
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 58
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 58
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 59
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 59
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 60
+[19-Sep-2026 02:26:47 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 60
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 42
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 42
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 43
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 43
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 44
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 44
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "hexName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 45
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 45
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 47
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 47
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 48
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 48
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 49
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 49
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "graphicName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 50
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 50
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 52
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 52
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 53
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 53
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 54
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 54
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "dataName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 55
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 55
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 57
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 57
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 58
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 58
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 59
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 59
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Undefined array key "saveName" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 60
+[19-Sep-2026 02:31:20 UTC] PHP Warning:  Trying to access array offset on value of type null in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 60
+[19-Sep-2026 06:20:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[19-Sep-2026 06:20:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[19-Sep-2026 06:20:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[19-Sep-2026 06:24:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[19-Sep-2026 06:24:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[19-Sep-2026 06:24:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[19-Sep-2026 23:25:48 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[19-Sep-2026 23:25:55 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[20-Sep-2026 00:36:46 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[28-Sep-2026 16:35:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[28-Sep-2026 16:35:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[28-Sep-2026 16:35:23 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-Oct-2026 01:17:54 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[01-Oct-2026 05:36:52 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[01-Oct-2026 10:31:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-Oct-2026 10:31:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-Oct-2026 10:31:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[01-Oct-2026 10:32:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[01-Oct-2026 10:32:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[01-Oct-2026 10:32:50 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[03-Oct-2026 01:16:12 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:28:57 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:33:13 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:33:19 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:35:18 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:35:22 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:35:29 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:35:34 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[04-Oct-2026 00:35:42 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[08-Oct-2026 09:09:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-Oct-2026 09:09:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-Oct-2026 09:09:57 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[08-Oct-2026 09:21:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-Oct-2026 09:21:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-Oct-2026 09:21:22 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[08-Oct-2026 20:36:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-Oct-2026 20:36:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-Oct-2026 20:36:20 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[12-Oct-2026 02:00:35 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[12-Oct-2026 02:00:36 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[13-Oct-2026 15:26:31 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[14-Oct-2026 09:58:21 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[14-Oct-2026 09:58:39 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[14-Oct-2026 10:11:22 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[14-Oct-2026 13:17:32 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[14-Oct-2026 16:22:55 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[14-Oct-2026 16:24:07 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[14-Oct-2026 16:35:46 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[14-Oct-2026 19:35:24 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[14-Oct-2026 19:39:04 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[15-Oct-2026 11:15:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Oct-2026 11:15:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Oct-2026 11:15:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Oct-2026 11:15:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Oct-2026 11:15:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Oct-2026 11:15:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Oct-2026 14:05:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[15-Oct-2026 14:05:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[15-Oct-2026 14:05:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[15-Oct-2026 17:35:26 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[15-Oct-2026 17:39:21 UTC] PHP Warning:  file_get_contents(RPG/Mini/Dice_Mini.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/Cart_GetBINs.php on line 179
+[16-Oct-2026 03:14:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Oct-2026 03:14:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Oct-2026 03:14:45 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[16-Oct-2026 03:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[16-Oct-2026 03:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[16-Oct-2026 03:15:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Oct-2026 07:22:21 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 07:22:37 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 07:22:56 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 09:42:24 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 09:42:31 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 09:42:38 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 09:42:57 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 09:43:04 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Oct-2026 15:08:50 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[18-Oct-2026 16:14:16 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[18-Oct-2026 20:32:29 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[19-Oct-2026 19:34:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[19-Oct-2026 19:34:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[19-Oct-2026 19:34:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 11:21:12 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[20-Oct-2026 11:45:07 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[20-Oct-2026 12:13:32 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[20-Oct-2026 13:52:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Oct-2026 13:52:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Oct-2026 13:52:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 13:58:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Oct-2026 13:58:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Oct-2026 13:58:46 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 14:03:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Oct-2026 14:03:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Oct-2026 14:03:11 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 14:03:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Oct-2026 14:03:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Oct-2026 14:03:17 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 14:14:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[20-Oct-2026 14:14:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[20-Oct-2026 14:14:04 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[20-Oct-2026 15:09:56 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[20-Oct-2026 22:26:27 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[20-Oct-2026 22:27:27 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[21-Oct-2026 07:41:25 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[21-Oct-2026 11:06:42 UTC] PHP Warning:  move_uploaded_file(Platformers/ArduventuresOfDUDU.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateBuild.php on line 100
+[21-Oct-2026 11:06:42 UTC] PHP Warning:  move_uploaded_file(): Unable to move &quot;/tmp/phpGnbQFm&quot; to &quot;Platformers/ArduventuresOfDUDU.png&quot; in /home12/blogging/public_html/cart/CreateBuild.php on line 100
+[21-Oct-2026 11:06:42 UTC] PHP Warning:  move_uploaded_file(Platformers/ArduventuresOfDUDU.hex): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateBuild.php on line 114
+[21-Oct-2026 11:06:42 UTC] PHP Warning:  move_uploaded_file(): Unable to move &quot;/tmp/phpkQRrY6&quot; to &quot;Platformers/ArduventuresOfDUDU.hex&quot; in /home12/blogging/public_html/cart/CreateBuild.php on line 114
+[21-Oct-2026 11:06:58 UTC] PHP Warning:  move_uploaded_file(Platformers/ArduventuresOfDUDU.png): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateBuild.php on line 100
+[21-Oct-2026 11:06:58 UTC] PHP Warning:  move_uploaded_file(): Unable to move &quot;/tmp/phpufEkTD&quot; to &quot;Platformers/ArduventuresOfDUDU.png&quot; in /home12/blogging/public_html/cart/CreateBuild.php on line 100
+[21-Oct-2026 11:06:58 UTC] PHP Warning:  move_uploaded_file(Platformers/ArduventuresOfDUDU.hex): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateBuild.php on line 114
+[21-Oct-2026 11:06:58 UTC] PHP Warning:  move_uploaded_file(): Unable to move &quot;/tmp/phpwQLK02&quot; to &quot;Platformers/ArduventuresOfDUDU.hex&quot; in /home12/blogging/public_html/cart/CreateBuild.php on line 114
+[22-Oct-2026 17:14:54 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:25:18 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:25:21 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:25:36 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:25:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:27:03 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:31:59 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:32:11 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:33:06 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:34:23 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:39:00 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:39:06 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:39:12 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:39:17 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:39:30 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:44:05 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:44:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:51:59 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:52:04 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:54:39 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 17:54:47 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[22-Oct-2026 18:06:24 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-Oct-2026 18:06:24 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-Oct-2026 18:06:24 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[22-Oct-2026 18:06:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[22-Oct-2026 18:06:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[22-Oct-2026 18:06:28 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[23-Oct-2026 05:59:39 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[23-Oct-2026 23:57:59 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 00:04:56 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 02:34:08 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 02:39:53 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 10:08:43 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 10:43:18 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[24-Oct-2026 11:24:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[24-Oct-2026 11:24:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[24-Oct-2026 11:24:33 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[25-Oct-2026 04:43:37 UTC] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home12/blogging/public_html/cart/Books.php on line 144
+[25-Oct-2026 04:43:37 UTC] PHP Warning:  Undefined variable $total_count in /home12/blogging/public_html/cart/Books.php on line 270
+[25-Oct-2026 04:43:37 UTC] PHP Warning:  Undefined variable $total_count in /home12/blogging/public_html/cart/Books.php on line 270
+[25-Oct-2026 04:43:37 UTC] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home12/blogging/public_html/cart/Books.php on line 309
+[25-Oct-2026 04:44:02 UTC] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home12/blogging/public_html/cart/Books.php on line 140
+[25-Oct-2026 04:44:02 UTC] PHP Warning:  Undefined variable $total_count in /home12/blogging/public_html/cart/Books.php on line 266
+[25-Oct-2026 04:44:02 UTC] PHP Warning:  Undefined variable $total_count in /home12/blogging/public_html/cart/Books.php on line 266
+[25-Oct-2026 04:44:02 UTC] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home12/blogging/public_html/cart/Books.php on line 305
+[27-Oct-2026 16:35:48 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[28-Oct-2026 00:15:25 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:16:09 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:16:42 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:16:47 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:16:52 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:16:58 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:17:32 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:18:10 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[28-Oct-2026 00:18:29 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[06-Nov-2026 18:47:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Nov-2026 18:47:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Nov-2026 18:47:30 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[06-Nov-2026 18:48:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[06-Nov-2026 18:48:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[06-Nov-2026 18:48:00 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[08-Nov-2026 02:25:52 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[08-Nov-2026 02:25:53 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[08-Nov-2026 02:25:55 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[08-Nov-2026 19:22:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[08-Nov-2026 19:22:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[08-Nov-2026 19:22:49 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[09-Nov-2026 23:39:19 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[09-Nov-2026 23:39:26 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[11-Nov-2026 02:13:34 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[11-Nov-2026 03:16:51 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Nov-2026 02:05:14 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[12-Nov-2026 02:47:41 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[12-Nov-2026 23:33:52 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'I messed with the wrong dairy farmer! We gotta get back to the mothership!' ...' at line 1 in /home12/blogging/public_html/cart/CreateTitle.php:75
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateTitle.php(75): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 75
+[13-Nov-2026 18:40:25 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[13-Nov-2026 18:40:44 UTC] PHP Warning:  Undefined variable $line in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 44
+[18-Nov-2026 03:23:17 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[18-Nov-2026 03:23:22 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[18-Nov-2026 03:25:09 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[18-Nov-2026 03:25:10 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[18-Nov-2026 17:14:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 426
+[18-Nov-2026 17:14:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 445
+[18-Nov-2026 17:14:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 454
+[18-Nov-2026 20:20:36 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[19-Nov-2026 23:55:06 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[20-Nov-2026 14:33:29 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[20-Nov-2026 14:33:33 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_DecLikes.php:29
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_DecLikes.php(29): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_DecLikes.php on line 29
+[22-Nov-2026 03:02:41 UTC] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_row(): Argument #1 ($result) must be of type mysqli_result, bool given in /home12/blogging/public_html/cart/Cart_IncLikes.php:28
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_IncLikes.php(28): mysqli_fetch_row()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_IncLikes.php on line 28
+[22-Nov-2026 04:52:51 UTC] PHP Warning:  Undefined array key "replaceExistingGame" in /home12/blogging/public_html/cart/Cart_UploadHEX.php on line 132
+[23-Nov-2026 03:44:11 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'ti.ArduboyFile' in 'where clause' in /home12/blogging/public_html/cart/Cart_GetLikes.php:30
+Stack trace:
+#0 /home12/blogging/public_html/cart/Cart_GetLikes.php(30): mysqli_prepare()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Cart_GetLikes.php on line 30
+[23-Nov-2026 03:53:28 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'ArduboyFile' in 'field list' in /home12/blogging/public_html/cart/CreateTitle.php:74
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateTitle.php(74): mysqli->prepare()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 74
+[23-Nov-2026 03:53:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'ArduboyFile' in 'field list' in /home12/blogging/public_html/cart/CreateTitle.php:74
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateTitle.php(74): mysqli->prepare()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 74
+[23-Nov-2026 03:56:15 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'ArduboyFile' in 'field list' in /home12/blogging/public_html/cart/CreateTitle.php:74
+Stack trace:
+#0 /home12/blogging/public_html/cart/CreateTitle.php(74): mysqli->prepare()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 74

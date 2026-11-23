@@ -22,25 +22,20 @@ readCreds($hostname, $username, $password, $databasename);
 
 $hex = $_GET['hex'];
 $session = session_id();
+$line = "";
 
-$query = "SELECT ti.id, ti.likes, case when li.TitleID is null then 0 else 1 end as SessionFound FROM Titles ti inner join Builds bu on ti.id = bu.ID left join Likes li on ti.id = li.TitleID and li.SessionID = '" . $session . "' where bu.Hex = '" . $hex . "'";
+// A game's 'hex' is either its build's hex file or, for a complete .arduboy upload, the title's ArduboyFile.
+$query = "SELECT distinct ti.id, ti.likes, case when li.TitleID is null then 0 else 1 end as SessionFound FROM Titles ti inner join Builds bu on ti.id = bu.ID left join Likes li on ti.id = li.TitleID and li.SessionID = ? where bu.Hex = ? or ti.ArduboyFile = ?";
 
-//if ($notdepreciated)
-//{
-//  $export = mysql_query ($query ) or die ( "Sql error : " . mysql_error( ) );
-//  while( $row = mysql_fetch_row( $export ) )
-//  {
-//      $line = $row[0].";".$row[1].";".$row[2];
-//  }
-//}
-//else
-//{
-  $export = mysqli_query ( $connection_result, $query ) or die ( "Sql error : " . mysqli_error($connection_result));
-  while( $row = mysqli_fetch_row( $export ) )
-  {
-      $line = $row[0].";".$row[1].";".$row[2];
-  }
-//}
+$stmt = mysqli_prepare($connection_result, $query) or die ( "Sql error : " . mysqli_error($connection_result));
+mysqli_stmt_bind_param($stmt, "sss", $session, $hex, $hex);
+mysqli_stmt_execute($stmt) or die ( "Sql error : " . mysqli_stmt_error($stmt));
+mysqli_stmt_bind_result($stmt, $rowId, $rowLikes, $rowFound);
+while (mysqli_stmt_fetch($stmt))
+{
+    $line = $rowId.";".$rowLikes.";".$rowFound;
+}
+mysqli_stmt_close($stmt);
 echo $line;
 
 ?>

@@ -32,7 +32,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.57
+// V2.58
 (() => {
 
 //const arduboyFileButton = document.getElementById("arduboyFileButton");
@@ -89,7 +89,7 @@ async function loadFiles() {
     const entries = await (new zip.ZipReader(new zip.BlobReader(arduboyFile))).getEntries("utf-8");
     const entryInfo = entries.find(x => x.filename == "info.json");
     if(entryInfo === undefined) throw "info.json not found";
-    const info = JSON.parse(await getEntryData(entryInfo));
+    const info = JSON.parse((await getEntryData(entryInfo)).replace(/^\uFEFF/, ''));
     if('title'       in info) gameTitle    .value = info.title;
     if('version'     in info) versionNumber.value = info.version;
     if('author'      in info) developerName.value = info.author;

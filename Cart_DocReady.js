@@ -32,7 +32,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.57
+// V2.58
 var categoryDialog;
 var uploadDialog;
 var uploadHEXDialog;

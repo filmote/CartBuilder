@@ -3,6 +3,7 @@
 session_start();
 
 require_once 'ReadCreds.php';
+require_once 'ArduboyPackage.php';
 
 $hostname     = '';
 $username     = '';
@@ -76,12 +77,12 @@ if (isset($_GET['device'])) {
 
   $platform = $platform . ")";
 
-  $query = "select distinct TI.ID,TI.Title,TI.Developer,TI.Version,TI.Website,TI.Source,TI.EEPROM_Start,TI.EEPROM_End,TI.EEPROM_Hash,TI.Description,CT.Description as Category from Titles TI left join List_Details LD on TI.ID = LD.TitleID and LD.ListID = 1 left join Categories CT on LD.CategoryID = CT.ID and CT.ListID = 1 inner join List_Details LD2 on TI.ID = LD2.TitleID and LD2.ListID in " . $platform;
+  $query = "select distinct TI.ID,TI.Title,TI.Developer,TI.Version,TI.Website,TI.Source,TI.EEPROM_Start,TI.EEPROM_End,TI.EEPROM_Hash,TI.Description,coalesce(TI.ArduboyFile,'') as ArduboyFile,CT.Description as Category from Titles TI left join List_Details LD on TI.ID = LD.TitleID and LD.ListID = 1 left join Categories CT on LD.CategoryID = CT.ID and CT.ListID = 1 inner join List_Details LD2 on TI.ID = LD2.TitleID and LD2.ListID in " . $platform;
   // die(">>> " .  $query);
 
 }
 else {   
-  $query = "select distinct TI.ID,TI.Title,TI.Developer,TI.Version,TI.Website,TI.Source,TI.EEPROM_Start,TI.EEPROM_End,TI.EEPROM_Hash,TI.Description,CT.Description as Category from Titles TI left join List_Details LD on TI.ID = LD.TitleID and ListID = 1 left join Categories CT on LD.CategoryID = CT.ID and CT.ListID = 1";
+  $query = "select distinct TI.ID,TI.Title,TI.Developer,TI.Version,TI.Website,TI.Source,TI.EEPROM_Start,TI.EEPROM_End,TI.EEPROM_Hash,TI.Description,coalesce(TI.ArduboyFile,'') as ArduboyFile,CT.Description as Category from Titles TI left join List_Details LD on TI.ID = LD.TitleID and ListID = 1 left join Categories CT on LD.CategoryID = CT.ID and CT.ListID = 1";
   // die(">>> no params " .  $query);
 }
 
@@ -156,40 +157,72 @@ if ($result->num_rows > 0) {
     }
 
     $builds = str_replace("xxx", $row["ID"], $builds);
-    // die(">>>  " .  $builds);
+    $entries = array();
 
-    $buildResults = $conn->query($builds);
-    $buildResults_Counter = 0;
+    // Complete .arduboy upload: list it once per device it is built for, instead of hex / bin files.
+    // Platforms 1 (ArduboyFX) and 4 (ArduboyMini) come from the package; 8BitCade / SSD1309 still use their hex builds.
+    if ($row["ArduboyFile"] != "") {
+      $all = !($d1 || $d2 || $d3 || $d4);          // no ?device= given: plain Arduboy builds only, as before
+      $pkgPlatforms = array();
+      if ($d1 || $all) $pkgPlatforms[] = 1;
+      if ($d4 || $all) $pkgPlatforms[] = 4;
 
-    while($buildRow = $buildResults->fetch_assoc()) {
-
-      $data = $data. '"'. $buildRow["PlatformID"]. '" : {';
-
-      $data = $data . '"image": ' . json_encode($buildRow["Image"]). ', "hex": ' .  json_encode($buildRow["Hex"]);
-      
-      if ($buildRow["Data"] != "") {
-        $data = $data . ', "fxdata": ' . json_encode($buildRow["Data"]);
+      if (count($pkgPlatforms) > 0) {
+        $info = arduboy_read_info($row["ArduboyFile"]);
+        $binaries = ($info && isset($info["binaries"])) ? $info["binaries"] : array();
+        $seen = array();
+        $pkgBuilds = $conn->query("select B.Image, B.PlatformID from Builds B where B.ID = " . (int)$row["ID"] . " and B.PlatformID in (" . implode(",", $pkgPlatforms) . ") order by B.PlatformID");
+        while ($pkgBuilds && $b = $pkgBuilds->fetch_assoc()) {
+          $binary = arduboy_pick_binary($binaries, arduboy_device_for_platform($b["PlatformID"]));
+          $key = ($binary && isset($binary["device"])) ? $binary["device"] : arduboy_device_for_platform($b["PlatformID"]);
+          if (isset($seen[$key])) continue;
+          if ($all && strcasecmp($key, 'Arduboy') != 0) continue;
+          $seen[$key] = true;
+          $entries[] = array("PlatformID" => $key, "Image" => $b["Image"], "Arduboy" => $row["ArduboyFile"]);
+        }
       }
-      
-      if ($buildRow["Save"] != "") {
-        $data = $data . ', "fxsave": ' . json_encode($buildRow["Save"]);
+
+      $others = array();
+      if ($d2) $others[] = "select B.ID, B.Image,B.Hex,B.Data,B.Save, '8BitCade' as PlatformID from Builds B where B.PlatformID = 2 and B.ID = " . (int)$row["ID"];
+      if ($d3) $others[] = "select B.ID, B.Image,B.Hex,B.Data,B.Save, 'SSD1309' as PlatformID from Builds B where B.PlatformID = 3 and B.ID = " . (int)$row["ID"];
+      $builds = implode(" union all ", $others);
+    }
+
+    if ($builds != "") {
+      $buildResults = $conn->query($builds);
+      while ($buildResults && $buildRow = $buildResults->fetch_assoc()) {
+        $entries[] = $buildRow;
+      }
+    }
+
+    $parts = array();
+    foreach ($entries as $buildRow) {
+
+      $part = '"'. $buildRow["PlatformID"]. '" : {';
+
+      if (isset($buildRow["Arduboy"])) {
+        $part = $part . '"image": ' . json_encode($buildRow["Image"]). ', "arduboy": ' .  json_encode($buildRow["Arduboy"]);
+      }
+      else {
+        $part = $part . '"image": ' . json_encode($buildRow["Image"]). ', "hex": ' .  json_encode($buildRow["Hex"]);
+
+        if ($buildRow["Data"] != "") {
+          $part = $part . ', "fxdata": ' . json_encode($buildRow["Data"]);
+        }
+
+        if ($buildRow["Save"] != "") {
+          $part = $part . ', "fxsave": ' . json_encode($buildRow["Save"]);
+        }
       }
 
       $image = "";
       $image = file_get_contents($buildRow["Image"]);
       $imageData = base64_encode($image);
-      $data = $data . ', "image64": ' . json_encode($imageData);
+      $part = $part . ', "image64": ' . json_encode($imageData);
 
-      if (++$buildResults_Counter == $buildResults->num_rows) {
-        $data = $data . ' } ';
-      } else {
-        $data = $data . ' }, ';
-      }
-
-      // $builds = "select ID,PlatformID,Image,Hex from Builds where ID = ". $row["ID"];
-      // $buildResults = $conn->query($builds);
-      
+      $parts[] = $part . ' }';
     }
+    $data = $data . implode(', ', $parts) . ' ';
       
     $data = $data. "}";
 // die($data);

@@ -8,8 +8,8 @@
   <meta charset="UTF-8">
   <title>Cart Builder</title>
   <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
-  <link rel="stylesheet" href="Cart.css?v=V2.57" />
-  <link rel="stylesheet" href="style.css?v=V2.57" />
+  <link rel="stylesheet" href="Cart.css?v=V2.58" />
+  <link rel="stylesheet" href="style.css?v=V2.58" />
   <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
@@ -364,6 +364,7 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
     <div class="row" id="csv-display"></div>
     <input type="hidden" id="output" name="output" />
     <input type="hidden" id="mode" name="mode" />
+    <input type="hidden" id="device" name="device" />
 
   </form>
 
@@ -382,14 +383,20 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
   var fullList;
   var extraCats;
 </script>
-<script src="Cart_DocReady.js?V=V2.57"></script>
-<script src="Cart_GenerateHTML.js?V=V2.57"></script>
-<script src="Cart_Utils.js?V=V2.57"></script>
-<script src="Cart_ArduboyFile.js?V=V2.57"></script>
-<script src="Cart_UploadToDevice.js?V=V2.57"></script>
+<script src="Cart_DocReady.js?V=V2.58"></script>
+<script src="Cart_GenerateHTML.js?V=V2.58"></script>
+<script src="Cart_Utils.js?V=V2.58"></script>
+<script src="Cart_ArduboyFile.js?V=V2.58"></script>
+<script src="Cart_ArduboyPackage.js?V=V2.58"></script>
+<script type="text/javascript">
+  // Tells Cart_CreateCSV.php which binary to take from any .arduboy packages in the cart
+  if (typeof ArduboyPackage !== 'undefined') document.getElementById('device').value = ArduboyPackage.currentDevice();
+  else console.error('Cart_ArduboyPackage.js did not load - .arduboy games will not work');
+</script>
+<script src="Cart_UploadToDevice.js?V=V2.58"></script>
 
 <script type="text/javascript">
-/* ---- Download an .arduboy package: zip of hex + png (+ optional data/save .bin files) + info.json ---- */
+/* ---- Download an .arduboy package: the uploaded one if there is one, otherwise built from hex + png (+ data/save .bin files) + info.json ---- */
 (function () {
   function baseName(url) {
     return decodeURIComponent(url.split('#')[0].split('?')[0].split('/').pop());
@@ -410,17 +417,18 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
 
   function has(v) { return v !== undefined && v !== null && String(v).trim() !== ''; }
 
-  // Lists that are built for the Arduboy Mini, identified by the ?file= URL parameter
-  var MINI_LISTS = ['arduboy-mini.csv', 'arduboyfxc.csv'];
-
-  function isMiniList() {
-    var file = (new URLSearchParams(window.location.search).get('file') || '').toLowerCase();
-    return MINI_LISTS.indexOf(file.split('/').pop()) !== -1;
+  function deviceFor(dataFile, saveFile) {
+    if (ArduboyPackage.currentDevice() === 'ArduboyMini') return 'ArduboyMini';
+    return (dataFile || saveFile) ? 'ArduboyFX' : 'Arduboy';
   }
 
-  function deviceFor(dataFile, saveFile) {
-    if (isMiniList()) return 'ArduboyMini';
-    return (dataFile || saveFile) ? 'ArduboyFX' : 'Arduboy';
+  function saveBlob(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   function buildInfo(item, hexFile, pngFile, dataFile, saveFile) {
@@ -460,7 +468,13 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
       var item = items[$('#itemId').val() - 1];       // same lookup the upload-to-device code uses
       if (!item) throw new Error('No item selected');
 
-      // hex and png always; data/save .bin only when the item has them
+      // A complete .arduboy was uploaded for this game: hand it over untouched
+      if (ArduboyPackage.isArduboy(item.hex)) {
+        saveBlob(await fetchBlob(item.hex), baseName(item.hex));
+        return;
+      }
+
+      // Otherwise build one: hex and png always; data/save .bin only when the item has them
       var hexFile  = { url: item.hex,    name: baseName(item.hex) };
       var pngFile  = { url: item.screen, name: baseName(item.screen) };
       var dataFile = has(item.data) ? { url: item.data, name: baseName(item.data), alt: 'data' } : null;
@@ -480,12 +494,7 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
       zip.file('info.json', JSON.stringify(buildInfo(item, hexFile, pngFile, dataFile, saveFile), null, 2));
 
       var content = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(content);
-      a.download = hexFile.name.replace(/\.hex$/i, '') + '.arduboy';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      saveBlob(content, hexFile.name.replace(/\.hex$/i, '') + '.arduboy');
     } catch (err) {
       console.error('.arduboy download failed', err);
       alert('Sorry, the download could not be created: ' + err.message);
