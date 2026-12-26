@@ -32,7 +32,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------- */
 
-// V2.58
+// V2.60
 var categoryDialog;
 var uploadDialog;
 var uploadHEXDialog;
@@ -398,7 +398,7 @@ $(document).ready(function () {
             }
 
 
-            // Data file is not mandatory and must be between < 100K, have no mime type and an extension of .bin ..
+            // Data file is not mandatory and must be between < 10Mb, have no mime type and an extension of .bin ..
 
             if (typeof $('#dataName')[0].files[0] !== 'undefined') {
 
@@ -408,7 +408,7 @@ $(document).ready(function () {
                     var mime = $('#dataName')[0].files[0].type;
                     var extension = $('#dataName').val().replace(/^.*\./, '');
 
-                    if (size > 3000000 || extension != "bin") { // mime application/octet-stream
+                    if (size > 10000000 || extension != "bin") { // mime application/octet-stream
                         dataName.addClass("ui-state-error");
                         updateTips(tips, "Invalid data file selected.");
                         valid = false;

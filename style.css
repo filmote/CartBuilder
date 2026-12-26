@@ -132,6 +132,35 @@ body {
 }
 
 
+/* Upload an Existing Game: progress bar */
+
+.uploadProgress {
+	margin: 8px 4px 0 4px;
+}
+
+.uploadProgressTrack {
+	height: 14px;
+	background-color: #eee;
+	border: 1px solid #aaa;
+	border-radius: 7px;
+	overflow: hidden;
+}
+
+.uploadProgressFill {
+	width: 0%;
+	height: 100%;
+	background-color: #1593c9;
+	transition: width 150ms linear;
+}
+
+.uploadProgressText {
+	margin-top: 4px;
+	font-size: 12px;
+	text-align: center;
+	color: #555;
+}
+
+
 #instructions{
 	font-size: 9pt;
 	//padding: 10px;

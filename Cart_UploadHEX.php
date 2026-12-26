@@ -72,7 +72,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         exit(0);
     }
 
-    if ($dataFileName != "" && ($dataFileSize > 3000000 || strtolower(substr($dataFileName, -4)) != ".bin")) {
+    if ($dataFileName != "" && ($dataFileSize > 10000000 || strtolower(substr($dataFileName, -4)) != ".bin")) {
         echo "ERR: Invalid data file.";
         exit(0);
     }

@@ -8,8 +8,11 @@
   <meta charset="UTF-8">
   <title>Cart Builder</title>
   <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
-  <link rel="stylesheet" href="Cart.css?v=V2.58" />
-  <link rel="stylesheet" href="style.css?v=V2.58" />
+  <link rel="stylesheet" href="Cart.css?v=V2.60" />
+  <link rel="stylesheet" href="style.css?v=V2.60a" />
+  <!-- Shared Press Play on Tape header (banner, menu, cassettes): edit it in /ppot/include/site_header.html -->
+  <link rel="stylesheet" href="/ppot/include/site_header.css?v=2" />
+  <script src="/ppot/include/site_header.js?v=2" defer></script>
   <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
@@ -19,6 +22,8 @@
 </head>
 
 <body>
+
+  <div data-ppot-header="cart"></div>
 
 
   <div id="dlgEEPROMClashes" class="dlgEEPROMClashes" title="EEPROM Use and Clashes" style="font-size: 13px; overflow:hidden;" class="ui">
@@ -256,6 +261,12 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
         <input type="submit" tabindex="-1" style="position:absolute; top:-1000px">
       </fieldset>
     </form>
+
+    <!-- Upload progress, shown while the files are sent (see uploadFile() in Cart_DocReady.js) -->
+    <div id="uploadHEXProgress" class="uploadProgress" style="display:none;">
+      <div class="uploadProgressTrack"><div id="uploadHEXProgressFill" class="uploadProgressFill"></div></div>
+      <div id="uploadHEXProgressText" class="uploadProgressText"></div>
+    </div>
   </div>
 
   <div id="dlgErrorMessage" title="An Error Occurred">
@@ -383,17 +394,17 @@ python flashcart-writer.py {path to bin file}/flashcart-image.bin
   var fullList;
   var extraCats;
 </script>
-<script src="Cart_DocReady.js?V=V2.58"></script>
-<script src="Cart_GenerateHTML.js?V=V2.58"></script>
-<script src="Cart_Utils.js?V=V2.58"></script>
-<script src="Cart_ArduboyFile.js?V=V2.58"></script>
-<script src="Cart_ArduboyPackage.js?V=V2.58"></script>
+<script src="Cart_DocReady.js?V=V2.60a"></script>
+<script src="Cart_GenerateHTML.js?V=V2.60"></script>
+<script src="Cart_Utils.js?V=V2.60"></script>
+<script src="Cart_ArduboyFile.js?V=V2.60"></script>
+<script src="Cart_ArduboyPackage.js?V=V2.60"></script>
 <script type="text/javascript">
   // Tells Cart_CreateCSV.php which binary to take from any .arduboy packages in the cart
   if (typeof ArduboyPackage !== 'undefined') document.getElementById('device').value = ArduboyPackage.currentDevice();
   else console.error('Cart_ArduboyPackage.js did not load - .arduboy games will not work');
 </script>
-<script src="Cart_UploadToDevice.js?V=V2.58"></script>
+<script src="Cart_UploadToDevice.js?V=V2.60"></script>
 
 <script type="text/javascript">
 /* ---- Download an .arduboy package: the uploaded one if there is one, otherwise built from hex + png (+ data/save .bin files) + info.json ---- */
