@@ -454,9 +454,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     }
 
 
+    // Requests without a mode (e.g. someone opening this URL directly) do nothing
+    $mode = isset($_POST["mode"]) ? $_POST["mode"] : "";
+
     // Capture the cart details and stream back as a CSV ..
 
-    if ($_POST["mode"] == "csv") {
+    if ($mode == "csv") {
 
         $csv = str_replace("<eol/>", PHP_EOL, $_POST["output"]);
 
@@ -475,7 +478,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     // Create flash image file from CSV data
 
-    if ($_POST["mode"] == "bin") {
+    if ($mode == "bin") {
         set_time_limit(0);
         $csv = explode("<eol/>", $_POST["output"]);
         # Which binary to take from any .arduboy packages in the cart
@@ -486,7 +489,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     // Create a header image using the post field 'categroryName' ..
 
-    if ($_POST["mode"] == "createCategory") {
+    if ($mode == "createCategory") {
 
         $img = createHeaderImage($_POST["categoryName"], $_POST["guid"]);
 

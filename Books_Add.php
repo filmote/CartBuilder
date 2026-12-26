@@ -1,37 +1,42 @@
 <?php
+require_once 'AdminAuth.php';
+require_admin();
 
-session_start();
+// Reads the server / user / password from mypasswdfile; the database is always blogging_books.
+$myfile = fopen("mypasswdfile", "r") or die("Unable to open file!");
+$hostname = str_replace(array('.', ' ', "\n", "\t", "\r"), '', fgets($myfile));
+$username = str_replace(array('.', ' ', "\n", "\t", "\r"), '', fgets($myfile));
+$password = str_replace(array('.', ' ', "\n", "\t", "\r"), '', fgets($myfile));
+$databasename = 'blogging_books';
+fclose($myfile);
 
-require_once 'ReadCreds.php';
+$error = '';
 
-    $hostname     = '';
-    $username     = '';
-    $password     = '';
-    $databasename = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['title'])) {
+    $title  = trim((string)$_POST['title']);
+    $author = trim((string)($_POST['author'] ?? ''));
+    $date   = trim((string)($_POST['date'] ?? ''));
 
-
-    $myfile = fopen("mypasswdfile", "r") or die("Unable to open file!");
-    $hostname = fgets($myfile);
-    $username = fgets($myfile);
-    $password = fgets($myfile);
-    $databasename = 'blogging_books';
-    fclose($myfile);
-
-    $hostname = str_replace(array('.', ' ', "\n", "\t", "\r"), '', $hostname);
-    $username = str_replace(array('.', ' ', "\n", "\t", "\r"), '', $username);
-    $password = str_replace(array('.', ' ', "\n", "\t", "\r"), '', $password);
-    $databasename = str_replace(array('.', ' ', "\n", "\t", "\r"), '', $databasename);
-
-    // // Create connection
-    // $conn = new mysqli($hostname, $username, $password, $databasename);
-
-    // // Check connection
-    // if ($conn->connect_error) {
-    //     die("Connection failed: " . $conn->connect_error);
-    // }
-
+    if ($title === '') {
+        $error = 'A title is required.';
+    } else {
+        mysqli_report(MYSQLI_REPORT_OFF);
+        $conn = new mysqli($hostname, $username, $password, $databasename);
+        if ($conn->connect_error) {
+            $error = 'Connection failed: ' . $conn->connect_error;
+        } else {
+            // Prepared statement: quotes in a title or author can't break (or inject into) the SQL
+            $stmt = $conn->prepare("INSERT INTO books (title, author, date) VALUES (?, ?, ?)");
+            $dateValue = $date === '' ? null : $date;
+            if ($stmt && $stmt->bind_param("sss", $title, $author, $dateValue) && $stmt->execute()) {
+                header("Location: Books.php");
+                exit();
+            }
+            $error = 'Error: ' . ($stmt ? $stmt->error : $conn->error);
+        }
+    }
+}
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -51,45 +56,24 @@ require_once 'ReadCreds.php';
             color: white;
             border: none;
         }
+        .error { color: #c0262d; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
 <h2>Add New Book</h2>
 
+<?php if ($error !== '') echo '<div class="error">' . htmlspecialchars($error) . '</div>'; ?>
+
 <form method="POST">
-    <input type="text" name="title" placeholder="Book Title" required>
-    <input type="text" name="author" placeholder="Author">
-    <input type="text" name="date" placeholder="Date">
+    <input type="text" name="title" placeholder="Book Title" required value="<?php echo htmlspecialchars($_POST['title'] ?? ''); ?>">
+    <input type="text" name="author" placeholder="Author" value="<?php echo htmlspecialchars($_POST['author'] ?? ''); ?>">
+    <input type="text" name="date" placeholder="Date" value="<?php echo htmlspecialchars($_POST['date'] ?? ''); ?>">
 
     <button type="submit" name="submit">Save Book</button>
 </form>
 
-<?php
-
-if (isset($_POST['title'])) {
-    // Create connection
-    $conn = new mysqli($hostname, $username, $password, $databasename);
-
-    // Check connection
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-    //die("Connection failed: " . $_POST['title'] . $_POST['author'] . $_POST['date']);
-$sql = "INSERT INTO books (title, author,date) VALUES ('" . $_POST['title'] . "','" . $_POST['author'] . "'," . $_POST['date'] .")";
-
-if ($conn->query($sql) === TRUE) {
-    if(isset($_POST['submit'])) {
-
-        header("Location: Books.php");
-    } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
-    }
-
-    
-}
-}
-?>
+<p><a href="Books.php">Back to the list</a> &middot; <a href="?logout=1">Log out</a></p>
 
 </body>
 </html>

@@ -1,3 +1,7 @@
+<?php
+require_once 'AdminAuth.php';
+require_admin();
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -55,7 +59,7 @@
 <body>
 
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 require_once 'ReadCreds.php';
 

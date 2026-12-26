@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once 'AdminAuth.php';
+require_admin();
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 require_once 'ReadCreds.php';
 

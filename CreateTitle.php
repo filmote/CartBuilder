@@ -1,10 +1,12 @@
 <?php
+require_once 'AdminAuth.php';
+require_admin();
 // Always fetch a fresh copy of this page (it carries JavaScript that changes)
 header('Cache-Control: no-cache, no-store, must-revalidate');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 require_once 'ReadCreds.php';
 require_once 'ArduboyPackage.php';

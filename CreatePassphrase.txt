@@ -1,0 +1,3 @@
+Create passphrase:
+
+php -r 'echo password_hash(readline("Passphrase: "), PASSWORD_DEFAULT), "\n";'

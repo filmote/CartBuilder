@@ -1229,3 +1229,166 @@ Stack trace:
 #0 /home12/blogging/public_html/cart/CreateTitle.php(74): mysqli->prepare()
 #1 {main}
   thrown in /home12/blogging/public_html/cart/CreateTitle.php on line 74
+[25-Nov-2026 02:08:47 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[25-Nov-2026 02:08:47 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[25-Nov-2026 02:08:47 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[25-Nov-2026 02:36:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[25-Nov-2026 02:36:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[25-Nov-2026 02:36:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[25-Nov-2026 17:55:38 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[25-Nov-2026 17:55:38 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[25-Nov-2026 17:55:38 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[25-Nov-2026 17:56:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[25-Nov-2026 17:56:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[25-Nov-2026 17:56:09 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[30-Nov-2026 06:41:11 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 's Tale','Atwood, Margaret',2010)' at line 1 in /home12/blogging/public_html/cart/Books_Add.php:81
+Stack trace:
+#0 /home12/blogging/public_html/cart/Books_Add.php(81): mysqli->query()
+#1 {main}
+  thrown in /home12/blogging/public_html/cart/Books_Add.php on line 81
+[10-Dec-2026 00:51:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[10-Dec-2026 00:51:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[10-Dec-2026 00:51:43 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[12-Dec-2026 00:42:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[12-Dec-2026 00:42:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[12-Dec-2026 00:42:15 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[12-Dec-2026 00:48:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[12-Dec-2026 00:48:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[12-Dec-2026 00:48:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[12-Dec-2026 05:25:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[12-Dec-2026 05:25:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[12-Dec-2026 05:25:25 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[12-Dec-2026 05:25:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[12-Dec-2026 05:25:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[12-Dec-2026 05:25:41 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[12-Dec-2026 05:26:36 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[12-Dec-2026 05:26:36 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[12-Dec-2026 05:26:36 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[21-Dec-2026 01:47:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[21-Dec-2026 01:47:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[21-Dec-2026 01:47:06 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[22-Dec-2026 19:53:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[22-Dec-2026 19:53:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[22-Dec-2026 19:53:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[22-Dec-2026 20:01:53 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[22-Dec-2026 20:01:53 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[22-Dec-2026 20:01:53 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[24-Dec-2026 14:24:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[24-Dec-2026 14:24:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[24-Dec-2026 14:24:34 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[24-Dec-2026 16:17:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[24-Dec-2026 16:17:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[24-Dec-2026 16:17:01 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[24-Dec-2026 16:17:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 459
+[24-Dec-2026 16:17:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 478
+[24-Dec-2026 16:17:02 UTC] PHP Warning:  Undefined array key "mode" in /home12/blogging/public_html/cart/Cart_CreateCSV.php on line 489
+[26-Dec-2026 06:35:46 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:35:46 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:35:51 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:35:51 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:01 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:02 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:02 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:04 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:04 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:05 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:06 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:07 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:08 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:15 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:17 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:25 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:36:25 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:37:14 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:37:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:37:15 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:37:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:03 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:19 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:19 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:20 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:31 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Warning:  require_once(Cart_SizeCommon.php): Failed to open stream: No such file or directory in /home12/blogging/public_html/cart/CreateGame.php on line 22
+[26-Dec-2026 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'Cart_SizeCommon.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home12/blogging/public_html/cart/CreateGame.php:22
+Stack trace:
+#0 {main}
+  thrown in /home12/blogging/public_html/cart/CreateGame.php on line 22
